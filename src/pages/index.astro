@@ -1,0 +1,232 @@
+---
+import '../styles/global.css';
+import 'lenis/dist/lenis.css';
+import 'devicon/devicon.min.css';
+import { projects, projectCategories } from '../data/projects';
+const base = import.meta.env.BASE_URL;
+const realPhoto = `${base}assets/images/azizul-hakim-avatar.png`;
+const avatarPhoto = `${base}assets/images/azizul-hakim-avatar-balanced.png`;
+const resume = `${base}assets/documents/md-azizul-hakim-resume.pdf`;
+const projectImage = (image: string) => `${base}${image}`;
+const categoryName = Object.fromEntries(projectCategories.map((category) => [category.id, category.label]));
+const developmentTech = [
+  ['HTML5','devicon-html5-plain colored'],['CSS3','devicon-css3-plain colored'],['SCSS','devicon-sass-original colored'],['JavaScript','devicon-javascript-plain colored'],['React','devicon-react-original colored'],['Next.js','devicon-nextjs-plain'],['PHP','devicon-php-plain colored'],['Laravel','devicon-laravel-original colored'],['ASP.NET MVC','devicon-dot-net-plain colored'],['C#','devicon-csharp-plain colored'],['Electron','devicon-electron-original colored'],['MySQL','devicon-mysql-original colored'],['SQL Server','devicon-microsoftsqlserver-plain colored']
+];
+const deliveryTools = [
+  ['Git','devicon-git-plain colored'],['GitHub','devicon-github-original'],['Postman','devicon-postman-plain colored'],['Figma','devicon-figma-plain colored'],['VS Code','devicon-vscode-plain colored'],['Visual Studio','devicon-visualstudio-plain colored'],['npm','devicon-npm-original-wordmark colored'],['cPanel','devicon-cpanel-original colored'],['Bootstrap','devicon-bootstrap-plain colored'],['jQuery','devicon-jquery-plain colored'],['CodeIgniter','devicon-codeigniter-plain colored']
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="MD. Azizul Hakim is a software engineer in Dhaka building reliable web, SaaS, e-commerce, and business products from requirements through delivery." />
+    <meta name="theme-color" content="#f5f7fa" />
+    <title>MD. Azizul Hakim — Software Engineer</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="cursor-light" aria-hidden="true" data-cursor></div>
+    <div class="scroll-progress" aria-hidden="true" data-progress></div>
+
+    <header class="site-header" data-header>
+      <div class="shell header-inner">
+        <a class="identity" href={base} aria-label="MD. Azizul Hakim, home">
+          <span class="avatar"><img src={avatarPhoto} alt="" /></span>
+          <span class="identity-copy"><strong>MD. Azizul Hakim</strong><small>Software Engineer</small></span>
+        </a>
+        <nav class="desktop-nav" aria-label="Primary navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href={resume} target="_blank" rel="noreferrer">CV</a></nav>
+        <a class="contact-link magnetic" href="mailto:mah.azizulhakim.sust@gmail.com"><span>Start a conversation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false" data-menu><span></span><span></span></button>
+      </div>
+    </header>
+
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true" data-mobile-nav><nav aria-label="Mobile navigation"><a href="#home">Home</a><a href="#work">Selected work</a><a href="#experience">Experience</a><a href={resume} target="_blank" rel="noreferrer">Download CV</a><a href="mailto:mah.azizulhakim.sust@gmail.com">Contact</a></nav></div>
+
+    <main id="main">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="ambient-grid" aria-hidden="true"></div>
+        <div class="ambient-blob blob-one" aria-hidden="true"></div><div class="ambient-blob blob-two" aria-hidden="true"></div>
+        <div class="shell hero-layout">
+          <div class="hero-copy">
+            <div class="availability reveal delay-1"><i></i><span>Dhaka, Bangladesh · Working internationally</span></div>
+            <h1 id="hero-title" class="reveal delay-2">I build <span>digital products</span> that work in the real world.</h1>
+            <div class="typed-line reveal delay-3" aria-label="Engineering SaaS platforms, web applications, e-commerce systems, and business solutions">
+              <span>Engineering</span><span class="typed-value"><strong data-typed></strong><i aria-hidden="true"></i></span>
+            </div>
+            <p class="hero-summary reveal delay-3">I translate business requirements into dependable software—combining full-stack engineering, client communication, and practical delivery from planning through production.</p>
+            <div class="hero-actions reveal delay-4">
+              <a class="primary-button magnetic" href="#work"><span>Explore selected work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
+              <a class="text-button" href={resume} target="_blank" rel="noreferrer"><span>Download CV</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m0 0 5-5m-5 5-5-5M5 21h14" /></svg></a>
+            </div>
+            <div class="proof-row reveal delay-5">
+              <div><i class="proof-icon icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l3 2M5.6 5.6a9 9 0 1 0 12.8 0M8 3h8" /></svg></i><p><strong>4+ years</strong><span>Engineering and digital delivery</span></p></div>
+              <div><i class="proof-icon icon-teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4-8 4-8-4 8-4Zm-8 9 8 4 8-4M4 17l8 4 8-4" /></svg></i><p><strong>Full-stack</strong><span>Web, SaaS, APIs, and integrations</span></p></div>
+              <div><i class="proof-icon icon-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5c2-2 5-2 5-2s0 3-2 5l-5 5-4-4 6-4ZM7 10l-3 2 4 1m5 3 1 4 2-3M7 17l-1 1" /></svg></i><p><strong>End-to-end</strong><span>Requirements through production support</span></p></div>
+            </div>
+          </div>
+
+          <div class="photo-experience reveal photo-reveal" data-stage>
+            <div class="photo-frame">
+              <img src={realPhoto} width="1024" height="1536" alt="MD. Azizul Hakim, software engineer" fetchpriority="high" />
+              <div class="frame-corners" aria-hidden="true"></div>
+              <span class="frame-index" aria-hidden="true">AH / 01</span>
+            </div>
+            <div class="interface-window window-code" aria-hidden="true"><div><i></i><i></i><i></i></div><code><b>const</b> product =<br />&nbsp;&nbsp;build(requirements);</code></div>
+            <div class="interface-window window-delivery" aria-hidden="true"><span>DELIVERY FLOW</span><div class="flow"><i></i><em></em><i></i><em></em><i></i></div><small>Plan&nbsp;&nbsp; Build&nbsp;&nbsp; Ship</small></div>
+            <div class="orbit orbit-one" aria-hidden="true"><i></i></div><div class="orbit orbit-two" aria-hidden="true"><i></i></div>
+            <div class="pixel-field" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="shell hero-footer reveal delay-5"><div><a href="https://github.com/azizulhakim13" target="_blank" rel="noreferrer">GitHub</a><a href="https://linkedin.com/in/engazizulhakim" target="_blank" rel="noreferrer">LinkedIn</a></div><p>Scroll to explore</p><a class="scroll-button" href="#work" aria-label="Scroll to selected work"><svg viewBox="0 0 24 24"><path d="M12 4v16m0 0 6-6m-6 6-6-6" /></svg></a></div>
+      </section>
+      <section class="portfolio-showcase" id="work" aria-labelledby="work-title">
+        <div class="shell">
+          <header class="portfolio-heading section-reveal" data-section-reveal>
+            <div><p class="section-kicker"><i></i> Project archive</p><h2 id="work-title">Real products for <span>real organizations.</span></h2></div>
+            <p>Explore software, platforms, and digital experiences built for businesses, institutions, and growing product teams.</p>
+          </header>
+          <div class="project-filters section-reveal" data-section-reveal role="tablist" aria-label="Filter projects">
+            <button class="is-active" type="button" role="tab" aria-selected="true" data-project-filter="all">All projects</button>
+            {projectCategories.map((category) => <button type="button" role="tab" aria-selected="false" data-project-filter={category.id}>{category.label}</button>)}
+          </div>
+          <div class="archive-grid" data-project-grid>
+            {projects.map((project) => (
+              <article class="archive-card" data-archive-card data-category={project.category}>
+                <button class="archive-preview" type="button" data-project-open data-name={project.name} data-type={project.type} data-category={categoryName[project.category]} data-summary={project.summary || `A delivered ${project.type.toLowerCase()} project.`} data-image={projectImage(project.image!)} data-url={project.url} aria-label={`View details for ${project.name}`}>
+                  <img src={projectImage(project.image!)} width="1440" height="697" alt={`${project.name} website screenshot`} loading="lazy" />
+                  <span>Project details</span>
+                </button>
+                <div class="archive-content"><p>{categoryName[project.category]}</p><h3>{project.name}</h3><div><span>{project.type}</span><a href={project.url} target="_blank" rel="noreferrer" aria-label={`Visit ${project.name} live website`}>Live site</a></div></div>
+              </article>
+            ))}
+          </div>
+          <div class="archive-pagination"><p data-project-status aria-live="polite"></p><button type="button" data-load-projects><span>Load more projects</span><i aria-hidden="true">+</i></button></div>
+        </div>
+      </section>
+
+      <dialog class="project-dialog" data-project-dialog aria-labelledby="dialog-project-title">
+        <button class="dialog-close" type="button" data-dialog-close aria-label="Close project details">×</button>
+        <div class="dialog-visual"><img data-dialog-image src="" alt="" /></div>
+        <div class="dialog-content"><p data-dialog-category></p><h2 id="dialog-project-title" data-dialog-title></h2><span data-dialog-type></span><p data-dialog-summary></p><div class="dialog-actions"><button type="button" data-dialog-previous>Previous</button><button type="button" data-dialog-next>Next</button><a data-dialog-link href="#" target="_blank" rel="noreferrer">Visit live site</a></div></div>
+      </dialog>
+      <section class="experience-section" id="experience" aria-labelledby="experience-title">
+        <div class="experience-orbit" aria-hidden="true"></div>
+        <div class="shell experience-layout">
+          <header class="experience-heading section-reveal" data-section-reveal>
+            <p class="section-kicker"><i></i> Experience</p>
+            <h2 id="experience-title">A career shaped by <span>building and delivering.</span></h2>
+            <p>From hands-on development to coordinating clients and cross-functional teams, my work stays connected to practical outcomes.</p>
+            <div class="experience-summary"><strong>2022—Now</strong><span>Software engineering, web development, and digital project delivery.</span></div>
+            <div class="experience-scroll-cue" aria-hidden="true"><i><span></span></i><small>Scroll through experience</small></div>
+          </header>
+
+          <div class="career-list" aria-label="Professional experience" data-career-list>
+            <article class="career-item section-reveal" data-section-reveal>
+              <div class="career-marker marker-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9-4 3 4 3m8-6 4 3-4 3m-2-9-4 12" /></svg></div>
+              <div class="career-date">Jan 2025—Present</div><div class="career-copy"><p>ICC Teleservices Ltd. <span>Dhaka · Full-time</span></p><h3>Web Developer</h3><p>Developing and delivering corporate, media, e-commerce, and service platforms—from requirements and task planning through testing, deployment, and ongoing improvement.</p></div>
+            </article>
+            <article class="career-item section-reveal" data-section-reveal>
+              <div class="career-marker marker-amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v11H4zM9 7V4h6v3M4 11h16" /></svg></div>
+              <div class="career-date">Jan 2025—Present</div><div class="career-copy"><p>Farishta Tech <span>Remote · Part-time</span></p><h3>Software Engineer</h3><p>Supporting Laravel-based software product development, feature delivery, integrations, testing, and ongoing improvements.</p></div>
+            </article>
+            <article class="career-item section-reveal" data-section-reveal>
+              <div class="career-marker marker-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v11H4zM9 7V4h6v3M4 11h16" /></svg></div>
+              <div class="career-date">Jan—Dec 2024</div><div class="career-copy"><p>ZeroSyntax <span>Remote · Full-time</span></p><h3>Software Engineer</h3><p>Built and maintained web and SaaS applications using ASP.NET MVC, JavaScript, SQL Server, APIs, and modern frontend practices.</p></div>
+            </article>
+            <article class="career-item section-reveal" data-section-reveal>
+              <div class="career-marker marker-rose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 9-4 3 4 3m8-6 4 3-4 3m-2-9-4 12" /></svg></div>
+              <div class="career-date">Jan—Aug 2024</div><div class="career-copy"><p>Techlabs LLC <span>USA · Remote part-time</span></p><h3>Software Engineer</h3><p>Contributed to React development, technical SEO, performance improvements, and ongoing product engineering.</p></div>
+            </article>
+            <article class="career-item section-reveal" data-section-reveal>
+              <div class="career-marker marker-teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9l8-5 8 5v10M8 19v-6h8v6" /></svg></div>
+              <div class="career-date">Jan—Dec 2023</div><div class="career-copy"><p>Alignax Digital Ltd. <span>Remote · Full-time</span></p><h3>Software Engineer</h3><p>Led frontend and UI implementation across client platforms while coordinating requirements, revisions, integrations, quality, SEO, and delivery.</p></div>
+            </article>
+            <article class="career-item section-reveal" data-section-reveal>
+              <div class="career-marker marker-coral"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" /></svg></div>
+              <div class="career-date">Sep—Dec 2022</div><div class="career-copy"><p>Senseflame <span>Dhaka</span></p><h3>Web Development Intern</h3><p>Developed and customized responsive websites, supporting UI implementation, testing, debugging, and cross-device compatibility.</p></div>
+            </article>
+            <div class="freelance-note section-reveal" data-section-reveal><span>Alongside these roles · 2022—Present</span><p><strong>Helping businesses turn ideas and requirements into practical digital solutions</strong>—working independently with clients from planning and development through launch and ongoing support.</p></div>
+          </div>
+        </div>
+      </section>
+      <section class="capabilities-section" id="capabilities" aria-labelledby="capabilities-title">
+        <div class="shell">
+          <header class="capabilities-heading section-reveal" data-section-reveal>
+            <div><p class="section-kicker"><i></i> Skill ecosystem</p><h2 id="capabilities-title">More than a list of <span>technologies.</span></h2></div>
+            <p>Explore how my engineering skills connect across products, systems, delivery, and sustainable digital growth.</p>
+          </header>
+          <div class="skill-system section-reveal" data-section-reveal data-skill-system>
+            <div class="skill-nav" role="tablist" aria-label="Capability areas">
+              <button class="is-active" type="button" role="tab" aria-selected="true" data-skill-tab="product"><span>01</span><i class="cap-blue"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H4zM8 21h8M12 17v4" /></svg></i><b>Product engineering</b><small>SaaS, web &amp; desktop</small></button>
+              <button type="button" role="tab" aria-selected="false" data-skill-tab="fullstack"><span>02</span><i class="cap-violet"><svg viewBox="0 0 24 24"><path d="m8 9-4 3 4 3m8-6 4 3-4 3m-2-9-4 12" /></svg></i><b>Full-stack systems</b><small>Interfaces through data</small></button>
+              <button type="button" role="tab" aria-selected="false" data-skill-tab="delivery"><span>03</span><i class="cap-teal"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM8 12h8M12 8v8" /></svg></i><b>Technical delivery</b><small>Requirements through launch</small></button>
+              <button type="button" role="tab" aria-selected="false" data-skill-tab="growth"><span>04</span><i class="cap-coral"><svg viewBox="0 0 24 24"><path d="M4 18V9m5 9V5m6 13v-7m5 7V3" /></svg></i><b>Growth &amp; quality</b><small>Performance and visibility</small></button>
+            </div>
+            <div class="skill-stage">
+              <div class="skill-grid-bg" aria-hidden="true"></div><div class="skill-orbit" aria-hidden="true"><i></i></div>
+              <article class="skill-panel is-active" data-skill-panel="product"><p>01 / Product engineering</p><h3>Designing and building software around real operational needs.</h3><div class="skill-nodes"><span><i class="devicon-dot-net-plain colored"></i><b>ASP.NET MVC</b><small>Business applications</small></span><span><i class="devicon-laravel-original colored"></i><b>Laravel</b><small>Web products</small></span><span><i class="devicon-nextjs-plain"></i><b>Next.js + React</b><small>Modern interfaces</small></span><span><i class="devicon-electron-original colored"></i><b>Electron</b><small>Desktop workflows</small></span></div><footer><span>What this enables</span><p>SaaS platforms · Internal systems · E-commerce · Cross-platform applications</p></footer></article>
+              <article class="skill-panel" data-skill-panel="fullstack"><p>02 / Full-stack systems</p><h3>Connecting polished interfaces with robust application logic and data.</h3><div class="skill-nodes"><span><i class="devicon-javascript-plain colored"></i><b>JavaScript</b><small>Frontend</small></span><span><i class="devicon-csharp-plain colored"></i><b>C#</b><small>Backend</small></span><span><i class="devicon-mysql-original colored"></i><b>MySQL</b><small>Database</small></span><span><i class="devicon-postman-plain colored"></i><b>APIs</b><small>Integration</small></span></div><footer><span>Supporting stack</span><p>HTML · CSS/SCSS · Bootstrap · jQuery · CodeIgniter · SQL Server</p></footer></article>
+              <article class="skill-panel" data-skill-panel="delivery"><p>03 / Technical delivery</p><h3>Keeping people, decisions, and implementation moving toward launch.</h3><div class="skill-nodes"><span><i class="devicon-github-original"></i><b>Collaboration</b><small>Requirements</small></span><span><i class="devicon-git-plain colored"></i><b>Version control</b><small>Reliable workflow</small></span><span><i class="devicon-figma-plain colored"></i><b>Design handoff</b><small>UI implementation</small></span><span><i class="devicon-postman-plain colored"></i><b>Testing</b><small>API validation</small></span></div><footer><span>Delivery practice</span><p>Documentation · Progress monitoring · Debugging · Deployment · Support</p></footer></article>
+              <article class="skill-panel" data-skill-panel="growth"><p>04 / Growth &amp; quality</p><h3>Making digital products faster, clearer, discoverable, and easier to use.</h3><div class="skill-nodes"><span><i class="devicon-google-plain colored"></i><b>SEO</b><small>Visibility</small></span><span><i class="devicon-chrome-plain colored"></i><b>Performance</b><small>Speed</small></span><span><i class="devicon-figma-plain colored"></i><b>UI/UX</b><small>Usability</small></span><span><i class="devicon-google-plain colored"></i><b>Analytics</b><small>Insight</small></span></div><footer><span>Quality focus</span><p>Accessibility · Responsive design · Functional testing · Search Console</p></footer></article>
+            </div>
+          </div>
+          <div class="tech-stack section-reveal" data-section-reveal aria-label="Technology stack and tools">
+            <div class="tech-stack-heading"><span>Technology stack</span><p>Languages, frameworks, platforms, and tools used across delivery.</p></div>
+            <div class="tech-marquee" aria-hidden="true"><div class="tech-track">{[0,1].map(copy=><div class="tech-sequence" data-copy={copy}>{developmentTech.map(([name,icon])=><span><i class={icon}></i>{name}</span>)}</div>)}</div></div>
+            <div class="tech-marquee reverse" aria-hidden="true"><div class="tech-track">{[0,1].map(copy=><div class="tech-sequence" data-copy={copy}>{deliveryTools.map(([name,icon])=><span><i class={icon}></i>{name}</span>)}</div>)}</div></div>
+          </div>
+        </div>
+      </section>
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="shell">
+          <div class="impact-proof section-reveal" data-section-reveal aria-label="Professional highlights">
+            <article><div class="impact-icon impact-blue"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2M5.6 5.6a9 9 0 1 0 12.8 0M8 3h8" /></svg></div><strong><span data-count="4">0</span>+</strong><h3>Years in delivery</h3><p>Software engineering, client work, and digital product delivery since 2022.</p></article>
+            <article><div class="impact-icon impact-violet"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H4zM8 21h8M12 17v4" /></svg></div><strong><span data-count="50">0</span>+</strong><h3>Projects contributed to</h3><p>Work across company sites, platforms, commerce, media, and software products.</p></article>
+            <article><div class="impact-icon impact-teal"><svg viewBox="0 0 24 24"><path d="m12 3 8 4-8 4-8-4 8-4Zm-8 9 8 4 8-4M4 17l8 4 8-4" /></svg></div><strong><span data-count="15">0</span></strong><h3>Solution categories</h3><p>From SaaS and e-commerce to education, ISP, media, nonprofit, and energy.</p></article>
+            <article><div class="impact-icon impact-coral"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14M8 3 5 6l3 3m3 0 3 3-3 3m5 0 3 3-3 3" /></svg></div><strong><span data-count="5">0</span></strong><h3>Delivery stages</h3><p>Requirements, development, testing, launch, and ongoing product support.</p></article>
+          </div>
+          <div class="contact-card section-reveal" data-section-reveal>
+            <div class="contact-copy">
+              <p class="section-kicker"><i></i> Start a conversation</p>
+              <h2 id="contact-title">Have a product, role, or challenge in mind?</h2>
+              <p>I’m open to thoughtful software engineering opportunities, product work, and collaborations where technical execution and practical delivery both matter.</p>
+              <a class="contact-email magnetic" href="mailto:mah.azizulhakim.sust@gmail.com"><span>mah.azizulhakim.sust@gmail.com</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
+            </div>
+            <div class="contact-side">
+              <div class="contact-status"><i></i><span>Based in Dhaka</span><strong>Available for local &amp; remote opportunities</strong></div>
+              <nav aria-label="Professional profiles"><a href="https://linkedin.com/in/engazizulhakim" target="_blank" rel="noreferrer"><span>LinkedIn</span><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg></a><a href="https://github.com/azizulhakim13" target="_blank" rel="noreferrer"><span>GitHub</span><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg></a><a href={resume} target="_blank" rel="noreferrer"><span>Résumé</span><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg></a></nav>
+            </div>
+            <div class="contact-orbit" aria-hidden="true"><i></i></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="shell"><a class="footer-identity" href={base}><span class="avatar"><img src={avatarPhoto} alt="" /></span><p><strong>MD. Azizul Hakim</strong><small>Software Engineer · Dhaka, Bangladesh</small></p></a><p>Built with care for clarity, performance, and real opportunities.</p><a href="#home">Back to top <span>↑</span></a></div></footer>
+
+    <script is:inline>
+      const header=document.querySelector('[data-header]');const menu=document.querySelector('[data-menu]');const mobile=document.querySelector('[data-mobile-nav]');const stage=document.querySelector('[data-stage]');const cursor=document.querySelector('[data-cursor]');const progress=document.querySelector('[data-progress]');const typed=document.querySelector('[data-typed]');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const toggle=open=>{menu?.setAttribute('aria-expanded',String(open));mobile?.setAttribute('aria-hidden',String(!open));document.body.classList.toggle('menu-open',open)};menu?.addEventListener('click',()=>toggle(menu.getAttribute('aria-expanded')!=='true'));mobile?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>toggle(false)));
+      addEventListener('scroll',()=>{header?.classList.toggle('scrolled',scrollY>24);const max=document.documentElement.scrollHeight-innerHeight;progress?.style.setProperty('--progress',`${max>0?scrollY/max*100:0}%`)},{passive:true});
+      const phrases=['SaaS platforms','web applications','e-commerce systems','business solutions'];let phrase=0,char=0,deleting=false;
+      function type(){if(!typed||reduced){if(typed)typed.textContent=phrases[0];return}const current=phrases[phrase];typed.textContent=current.slice(0,char);if(!deleting&&char<current.length){char++;setTimeout(type,65)}else if(!deleting){deleting=true;setTimeout(type,1500)}else if(char>0){char--;setTimeout(type,35)}else{deleting=false;phrase=(phrase+1)%phrases.length;setTimeout(type,280)}}setTimeout(type,900);
+      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('[data-section-reveal]').forEach(el=>observer.observe(el));
+      const careerList=document.querySelector('[data-career-list]');const careerItems=[...document.querySelectorAll('.career-item')];const careerObserver=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('is-active',entry.isIntersecting)),{rootMargin:'-32% 0px -42%',threshold:0});careerItems.forEach(item=>careerObserver.observe(item));
+      document.querySelectorAll('[data-skill-system]').forEach(system=>{const tabs=[...system.querySelectorAll('[data-skill-tab]')];const panels=[...system.querySelectorAll('[data-skill-panel]')];tabs.forEach(tab=>tab.addEventListener('click',()=>{const key=tab.dataset.skillTab;tabs.forEach(item=>{const active=item===tab;item.classList.toggle('is-active',active);item.setAttribute('aria-selected',String(active))});panels.forEach(panel=>panel.classList.toggle('is-active',panel.dataset.skillPanel===key))}))});
+      const counterObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)return;const target=Number(entry.target.dataset.count);const start=performance.now();const duration=1100;const update=now=>{const progress=Math.min(1,(now-start)/duration);entry.target.textContent=String(Math.round(target*(1-Math.pow(1-progress,3))));if(progress<1)requestAnimationFrame(update)};requestAnimationFrame(update);counterObserver.unobserve(entry.target)}),{threshold:.7});document.querySelectorAll('[data-count]').forEach(counter=>counterObserver.observe(counter));
+      const filterButtons=[...document.querySelectorAll('[data-project-filter]')];const archiveCards=[...document.querySelectorAll('[data-archive-card]')];const archiveGrid=document.querySelector('[data-project-grid]');const loadProjects=document.querySelector('[data-load-projects]');const projectStatus=document.querySelector('[data-project-status]');let activeFilter='all';let visibleProjects=6;let archiveInitialized=false;const updateProjects=(animateFrom=0)=>{const matching=archiveCards.filter(card=>activeFilter==='all'||card.dataset.category===activeFilter);const oldHeight=archiveInitialized?archiveGrid?.offsetHeight||0:0;archiveCards.forEach(card=>{card.hidden=true;card.classList.remove('filter-in')});const shownCards=matching.slice(0,visibleProjects);shownCards.forEach(card=>card.hidden=false);if(archiveGrid&&!reduced&&archiveInitialized){archiveGrid.style.height='auto';const newHeight=archiveGrid.offsetHeight;archiveGrid.style.height=`${oldHeight}px`;archiveGrid.offsetHeight;archiveGrid.style.height=`${newHeight}px`;archiveGrid.ontransitionend=event=>{if(event.propertyName==='height'){archiveGrid.style.height='auto';archiveGrid.ontransitionend=null}}}else if(archiveGrid){archiveGrid.style.height='auto'}shownCards.slice(animateFrom).forEach((card,index)=>{card.style.setProperty('--archive-delay',`${Math.min(index,5)*45}ms`);requestAnimationFrame(()=>card.classList.add('filter-in'))});const shown=shownCards.length;if(projectStatus)projectStatus.textContent=`Showing ${shown} of ${matching.length} projects`;if(loadProjects)loadProjects.hidden=shown>=matching.length;archiveInitialized=true};filterButtons.forEach(button=>button.addEventListener('click',()=>{activeFilter=button.dataset.projectFilter;visibleProjects=6;filterButtons.forEach(item=>{const active=item===button;item.classList.toggle('is-active',active);item.setAttribute('aria-selected',String(active))});updateProjects(0)}));loadProjects?.addEventListener('click',()=>{const previouslyVisible=visibleProjects;visibleProjects+=6;updateProjects(previouslyVisible)});updateProjects(0);
+      const projectDialog=document.querySelector('[data-project-dialog]');const projectButtons=[...document.querySelectorAll('[data-project-open]')];let activeProject=0;const showProject=index=>{const button=projectButtons[index];if(!button||!projectDialog)return;activeProject=index;projectDialog.querySelector('[data-dialog-image]').src=button.dataset.image;projectDialog.querySelector('[data-dialog-image]').alt=`${button.dataset.name} website screenshot`;projectDialog.querySelector('[data-dialog-category]').textContent=button.dataset.category;projectDialog.querySelector('[data-dialog-title]').textContent=button.dataset.name;projectDialog.querySelector('[data-dialog-type]').textContent=button.dataset.type;projectDialog.querySelector('[data-dialog-summary]').textContent=button.dataset.summary;projectDialog.querySelector('[data-dialog-link]').href=button.dataset.url;if(!projectDialog.open)projectDialog.showModal()};projectButtons.forEach((button,index)=>button.addEventListener('click',()=>showProject(index)));document.querySelector('[data-dialog-close]')?.addEventListener('click',()=>projectDialog?.close());document.querySelector('[data-dialog-previous]')?.addEventListener('click',()=>showProject((activeProject-1+projectButtons.length)%projectButtons.length));document.querySelector('[data-dialog-next]')?.addEventListener('click',()=>showProject((activeProject+1)%projectButtons.length));projectDialog?.addEventListener('click',event=>{if(event.target===projectDialog)projectDialog.close()});
+      if(!reduced){addEventListener('pointermove',e=>{cursor?.style.setProperty('--x',`${e.clientX}px`);cursor?.style.setProperty('--y',`${e.clientY}px`)},{passive:true});addEventListener('scroll',()=>{if(careerList){const r=careerList.getBoundingClientRect();const range=Math.max(1,r.height-innerHeight*.45);careerList.style.setProperty('--career-progress',String(Math.max(0,Math.min(1,(innerHeight*.48-r.top)/range))))}},{passive:true});stage?.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();stage.style.setProperty('--rx',`${((e.clientY-r.top)/r.height-.5)*-3.5}deg`);stage.style.setProperty('--ry',`${((e.clientX-r.left)/r.width-.5)*5}deg`)});stage?.addEventListener('pointerleave',()=>{stage.style.setProperty('--rx','0deg');stage.style.setProperty('--ry','0deg')});document.querySelectorAll('.magnetic').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',`${(e.clientX-r.left-r.width/2)*.1}px`);el.style.setProperty('--my',`${(e.clientY-r.top-r.height/2)*.1}px`)});el.addEventListener('pointerleave',()=>{el.style.setProperty('--mx','0px');el.style.setProperty('--my','0px')})});document.querySelectorAll('[data-project]').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--px',`${((e.clientX-r.left)/r.width-.5)*4}deg`);card.style.setProperty('--py',`${((e.clientY-r.top)/r.height-.5)*-3}deg`)});card.addEventListener('pointerleave',()=>{card.style.setProperty('--px','0deg');card.style.setProperty('--py','0deg')})})}
+    </script>
+    <script>
+      import Lenis from 'lenis';
+
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(pointer: fine)').matches) {
+        const lenis = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: 0.9 });
+        const frame = (time) => { lenis.raf(time); requestAnimationFrame(frame); };
+        requestAnimationFrame(frame);
+      }
+    </script>
+  </body>
+</html>
