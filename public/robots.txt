@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://azizulhakim13.github.io/azizul-hakim/sitemap.xml
+Sitemap: https://azizulhakim13.github.io/sitemap.xml
