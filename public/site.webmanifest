@@ -1,0 +1,24 @@
+{
+  "name": "MD. Azizul Hakim — Portfolio",
+  "short_name": "Azizul Hakim",
+  "description": "Software engineering portfolio of MD. Azizul Hakim.",
+  "start_url": "/azizul-hakim/",
+  "scope": "/azizul-hakim/",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#f5f7fa",
+  "icons": [
+    {
+      "src": "/azizul-hakim/assets/images/azizul-hakim-avatar-balanced.png",
+      "sizes": "800x800",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/azizul-hakim/assets/images/azizul-hakim-avatar-balanced.png",
+      "sizes": "800x800",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

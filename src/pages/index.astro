@@ -9,6 +9,51 @@ const avatarPhoto = `${base}assets/images/azizul-hakim-avatar-balanced.png`;
 const resume = `${base}assets/documents/md-azizul-hakim-resume.pdf`;
 const projectImage = (image: string) => `${base}${image}`;
 const categoryName = Object.fromEntries(projectCategories.map((category) => [category.id, category.label]));
+const siteUrl = new URL(import.meta.env.BASE_URL, Astro.site);
+const pageTitle = 'MD. Azizul Hakim | Software Engineer & Full-Stack Developer';
+const pageDescription = 'Portfolio of MD. Azizul Hakim, a Dhaka-based software engineer building dependable web applications, SaaS platforms, e-commerce systems, and business software.';
+const socialImage = new URL(`${base}assets/images/azizul-hakim-avatar-balanced.png`, Astro.site);
+const resumeUrl = new URL(resume, Astro.site);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      '@id': `${siteUrl}#profile`,
+      url: siteUrl.href,
+      name: pageTitle,
+      description: pageDescription,
+      inLanguage: 'en',
+      mainEntity: { '@id': `${siteUrl}#person` },
+      isPartOf: { '@id': `${siteUrl}#website` }
+    },
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}#person`,
+      name: 'MD. Azizul Hakim',
+      url: siteUrl.href,
+      image: socialImage.href,
+      jobTitle: 'Software Engineer',
+      email: 'mailto:mah.azizulhakim.sust@gmail.com',
+      address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
+      sameAs: [
+        'https://github.com/azizulhakim13',
+        'https://www.linkedin.com/in/engazizulhakim'
+      ],
+      knowsAbout: ['Full-stack development', 'Web applications', 'SaaS', 'E-commerce', 'Laravel', 'React', 'Next.js', 'ASP.NET MVC', 'SEO', 'Software delivery'],
+      subjectOf: resumeUrl.href
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      url: siteUrl.href,
+      name: 'MD. Azizul Hakim — Portfolio',
+      description: pageDescription,
+      inLanguage: 'en',
+      publisher: { '@id': `${siteUrl}#person` }
+    }
+  ]
+};
 const developmentTech = [
   ['HTML5','devicon-html5-plain colored'],['CSS3','devicon-css3-plain colored'],['SCSS','devicon-sass-original colored'],['JavaScript','devicon-javascript-plain colored'],['React','devicon-react-original colored'],['Next.js','devicon-nextjs-plain'],['PHP','devicon-php-plain colored'],['Laravel','devicon-laravel-original colored'],['ASP.NET MVC','devicon-dot-net-plain colored'],['C#','devicon-csharp-plain colored'],['Electron','devicon-electron-original colored'],['MySQL','devicon-mysql-original colored'],['SQL Server','devicon-microsoftsqlserver-plain colored']
 ];
@@ -20,10 +65,42 @@ const deliveryTools = [
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="description" content="MD. Azizul Hakim is a software engineer in Dhaka building reliable web, SaaS, e-commerce, and business products from requirements through delivery." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="author" content="MD. Azizul Hakim" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" content="#f5f7fa" />
-    <title>MD. Azizul Hakim — Software Engineer</title>
+    <meta name="color-scheme" content="light" />
+    <link rel="canonical" href={siteUrl} />
+    <link rel="icon" type="image/png" href={avatarPhoto} />
+    <link rel="apple-touch-icon" href={avatarPhoto} />
+    <link rel="manifest" href={`${base}site.webmanifest`} />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="MD. Azizul Hakim — Portfolio" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:secure_url" content={socialImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="800" />
+    <meta property="og:image:height" content="800" />
+    <meta property="og:image:alt" content="Portrait of software engineer MD. Azizul Hakim" />
+    <meta property="profile:first_name" content="Azizul" />
+    <meta property="profile:last_name" content="Hakim" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content="Portrait of software engineer MD. Azizul Hakim" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
