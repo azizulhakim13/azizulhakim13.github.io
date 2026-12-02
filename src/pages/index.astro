@@ -3,6 +3,7 @@ import '../styles/global.css';
 import 'lenis/dist/lenis.css';
 import 'devicon/devicon.min.css';
 import { faGithub, faLinkedinIn, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
+import SkillIcon from '../components/SkillIcon.astro';
 import { projects, projectCategories } from '../data/projects';
 const base = import.meta.env.BASE_URL;
 const realPhoto = `${base}assets/images/azizul-hakim-hero-refined.png`;
@@ -55,7 +56,7 @@ const structuredData = {
         'https://github.com/azizulhakim13',
         'https://www.linkedin.com/in/engazizulhakim'
       ],
-      knowsAbout: ['Full-stack development', 'Web applications', 'SaaS', 'E-commerce', 'Laravel', 'React', 'Next.js', 'ASP.NET MVC', 'SEO', 'Software delivery'],
+      knowsAbout: ['Full-stack development', 'Web applications', 'SaaS', 'E-commerce', 'Laravel', 'Next.js', 'Vue.js', 'ASP.NET Core', 'REST APIs', 'SQL Server', 'SEO', 'Software delivery'],
       subjectOf: resumeUrl.href
     },
     {
@@ -69,11 +70,21 @@ const structuredData = {
     }
   ]
 };
-const developmentTech = [
-  ['HTML5','devicon-html5-plain colored'],['CSS3','devicon-css3-plain colored'],['SCSS','devicon-sass-original colored'],['JavaScript','devicon-javascript-plain colored'],['React','devicon-react-original colored'],['Next.js','devicon-nextjs-plain'],['PHP','devicon-php-plain colored'],['Laravel','devicon-laravel-original colored'],['ASP.NET MVC','devicon-dot-net-plain colored'],['C#','devicon-csharp-plain colored'],['Electron','devicon-electron-original colored'],['MySQL','devicon-mysql-original colored'],['SQL Server','devicon-microsoftsqlserver-plain colored']
+const skillAreas = [
+  { id:'backend', label:'Backend & APIs', short:'Server-side systems', accent:'blue', icon:'M4 6h16v12H4zM8 10h3m-3 4h6m3-4h.01', heading:'Building dependable application logic and API services.', summary:'Backend work across SaaS, CMS, e-commerce, and integration-heavy products.', skills:[['PHP','devicon-php-plain colored'],['Laravel','devicon-laravel-original colored'],['CodeIgniter','devicon-codeigniter-plain colored'],['C#','devicon-csharp-plain colored'],['.NET','devicon-dot-net-plain colored'],['REST APIs','vector:api']], evidence:['ASP.NET MVC and ASP.NET Core MVC','ASP.NET Core Web API','Authentication, JWT and Laravel Sanctum'], outcome:'SaaS backends · CMS platforms · E-commerce systems · API services' },
+  { id:'frontend', label:'Frontend & Apps', short:'Web and desktop interfaces', accent:'violet', icon:'M4 5h16v12H4zM8 21h8m-4-4v4', heading:'Turning product requirements and designs into responsive applications.', summary:'Interface implementation for web products, content platforms, commerce, and desktop workflows.', skills:[['HTML5','devicon-html5-plain colored'],['CSS3','devicon-css3-plain colored'],['SCSS','devicon-sass-original colored'],['JavaScript','devicon-javascript-plain colored'],['Vue.js','devicon-vuejs-plain colored'],['Next.js','devicon-nextjs-plain'],['Electron','devicon-electron-original colored'],['Node.js','devicon-nodejs-plain colored'],['Bootstrap','devicon-bootstrap-plain colored']], evidence:['jQuery, Blade, AJAX and Axios','Responsive and cross-device implementation','Electron features and offline workflows'], outcome:'Responsive websites · Product interfaces · PWAs · Cross-platform desktop apps' },
+  { id:'data', label:'Data & Persistence', short:'Storage, ORM and sync', accent:'teal', icon:'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Zm0 0v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6m-16 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6', heading:'Designing reliable data access, storage, and synchronization flows.', summary:'Relational data work supporting reporting, accounts, commerce, productivity, and offline-capable applications.', skills:[['MySQL','devicon-mysql-original colored'],['SQL Server','devicon-microsoftsqlserver-plain colored'],['Eloquent ORM','devicon-laravel-original colored'],['EF Core','devicon-entityframeworkcore-plain colored'],['Data sync','vector:sync'],['Reporting','vector:reporting']], evidence:['Relational schema and application data','Cloud and offline synchronization','Reporting and productivity data flows'], outcome:'Structured storage · Reliable data access · Reporting · Cross-device synchronization' },
+  { id:'integrations', label:'Cloud & Integrations', short:'Billing, storage and services', accent:'amber', icon:'M7 18a4 4 0 0 1-.8-7.9A6 6 0 0 1 17.7 8 5 5 0 0 1 18 18H7Zm5-8v8m-3-3 3 3 3-3', heading:'Connecting products with cloud storage, billing, and external services.', summary:'Practical integration work across subscriptions, payments, file storage, and third-party APIs.', skills:[['AWS S3','devicon-amazonwebservices-plain-wordmark colored'],['Paddle','vector:paddle'],['SSLCommerz','vector:payment'],['Google Drive API','vector:googleDrive'],['Dropbox API','vector:dropbox'],['REST APIs','vector:api']], evidence:['Subscription management and Paddle Billing','AWS S3, Google Drive and Dropbox storage','Payment and third-party service integration'], outcome:'Cloud files · Subscription billing · Payments · External service connectivity' },
+  { id:'delivery', label:'Delivery & Quality', short:'Requirements through support', accent:'coral', icon:'M5 4h14v16H5zM8 9h8m-8 4h8m-8 4h5', heading:'Keeping requirements, implementation, and delivery aligned.', summary:'Hands-on coordination from understanding the need through development, validation, launch, and maintenance.', skills:[['Requirements','vector:requirements'],['Task planning','vector:planning'],['Client communication','vector:communication'],['Documentation','vector:documentation'],['Functional testing','vector:testing'],['API testing','devicon-postman-plain colored'],['Git','devicon-git-plain colored'],['GitHub','devicon-github-original']], evidence:['Feature planning and project coordination','Testing, debugging and issue resolution','Deployment, maintenance and ongoing support'], outcome:'Clear scope · Reliable execution · Verified releases · Sustainable support' },
+  { id:'ai-growth', label:'AI, Design & Growth', short:'Assistance, usability and visibility', accent:'cyan', icon:'M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z', heading:'Using modern tools to improve delivery, usability, and discoverability.', summary:'AI-assisted development alongside design implementation, search optimization, analytics, and content visibility.', skills:[['ChatGPT','vector:openai'],['OpenAI Codex','vector:codex'],['Google Gemini','vector:gemini'],['Figma','devicon-figma-plain colored'],['SEO','vector:seo'],['Analytics','vector:analytics'],['Search Console','vector:searchConsole'],['UI/UX','vector:ux']], evidence:['Coding, debugging, research and documentation assistance','Figma-to-interface implementation','SEO, Google Analytics and Search Console'], outcome:'Faster workflows · Clearer interfaces · Measurable visibility · Better product quality' }
 ];
-const deliveryTools = [
-  ['Git','devicon-git-plain colored'],['GitHub','devicon-github-original'],['Postman','devicon-postman-plain colored'],['Figma','devicon-figma-plain colored'],['VS Code','devicon-vscode-plain colored'],['Visual Studio','devicon-visualstudio-plain colored'],['npm','devicon-npm-original-wordmark colored'],['cPanel','devicon-cpanel-original colored'],['Bootstrap','devicon-bootstrap-plain colored'],['jQuery','devicon-jquery-plain colored'],['CodeIgniter','devicon-codeigniter-plain colored']
+const stackGroups = [
+  { label:'Backend & APIs', items:[['PHP','devicon-php-plain colored'],['Laravel','devicon-laravel-original colored'],['CodeIgniter','devicon-codeigniter-plain colored'],['C#','devicon-csharp-plain colored'],['.NET','devicon-dot-net-plain colored'],['ASP.NET MVC','devicon-dot-net-plain colored'],['ASP.NET Core MVC','devicon-dotnetcore-plain colored'],['Web API','vector:api'],['REST APIs','vector:api']] },
+  { label:'Frontend & Applications', items:[['HTML5','devicon-html5-plain colored'],['CSS3','devicon-css3-plain colored'],['SCSS','devicon-sass-original colored'],['JavaScript','devicon-javascript-plain colored'],['Bootstrap','devicon-bootstrap-plain colored'],['jQuery','devicon-jquery-plain colored'],['Vue.js','devicon-vuejs-plain colored'],['Next.js','devicon-nextjs-plain'],['Electron','devicon-electron-original colored'],['Node.js','devicon-nodejs-plain colored'],['Blade','devicon-laravel-original colored'],['AJAX','vector:sync'],['Axios','vector:axios']] },
+  { label:'Data, ORM & Auth', items:[['MySQL','devicon-mysql-original colored'],['SQL Server','devicon-microsoftsqlserver-plain colored'],['Eloquent ORM','devicon-laravel-original colored'],['Entity Framework Core','devicon-entityframeworkcore-plain colored'],['JWT','vector:jwt'],['Laravel Sanctum','devicon-laravel-original colored']] },
+  { label:'Cloud & Integrations', items:[['AWS S3','devicon-amazonwebservices-plain-wordmark colored'],['Paddle Billing','vector:paddle'],['SSLCommerz','vector:payment'],['Google Drive API','vector:googleDrive'],['Dropbox API','vector:dropbox']] },
+  { label:'Quality & Workflow', items:[['Functional Testing','vector:testing'],['API Testing','devicon-postman-plain colored'],['Git','devicon-git-plain colored'],['GitHub','devicon-github-original'],['Postman','devicon-postman-plain colored'],['Figma','devicon-figma-plain colored'],['PWA','vector:pwa'],['RSS','vector:rss']] },
+  { label:'AI & Digital', items:[['ChatGPT','vector:openai'],['OpenAI Codex','vector:codex'],['Google Gemini','vector:gemini'],['UI/UX Implementation','vector:ux'],['SEO','vector:seo'],['Google Analytics','vector:analytics'],['Search Console','vector:searchConsole']] }
 ];
 ---
 <!doctype html>
@@ -263,26 +274,67 @@ const deliveryTools = [
             <div><p class="section-kicker"><i></i> Skill ecosystem</p><h2 id="capabilities-title">More than a list of <span>technologies.</span></h2></div>
             <p>Explore how my engineering skills connect across products, systems, delivery, and sustainable digital growth.</p>
           </header>
-          <div class="skill-system section-reveal" data-section-reveal data-skill-system>
-            <div class="skill-nav" role="tablist" aria-label="Capability areas">
-              <button class="is-active" type="button" role="tab" aria-selected="true" data-skill-tab="product"><span>01</span><i class="cap-blue"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H4zM8 21h8M12 17v4" /></svg></i><b>Product engineering</b><small>SaaS, web &amp; desktop</small></button>
-              <button type="button" role="tab" aria-selected="false" data-skill-tab="fullstack"><span>02</span><i class="cap-violet"><svg viewBox="0 0 24 24"><path d="m8 9-4 3 4 3m8-6 4 3-4 3m-2-9-4 12" /></svg></i><b>Full-stack systems</b><small>Interfaces through data</small></button>
-              <button type="button" role="tab" aria-selected="false" data-skill-tab="delivery"><span>03</span><i class="cap-teal"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM8 12h8M12 8v8" /></svg></i><b>Technical delivery</b><small>Requirements through launch</small></button>
-              <button type="button" role="tab" aria-selected="false" data-skill-tab="growth"><span>04</span><i class="cap-coral"><svg viewBox="0 0 24 24"><path d="M4 18V9m5 9V5m6 13v-7m5 7V3" /></svg></i><b>Growth &amp; quality</b><small>Performance and visibility</small></button>
-            </div>
-            <div class="skill-stage">
-              <div class="skill-grid-bg" aria-hidden="true"></div><div class="skill-orbit" aria-hidden="true"><i></i></div>
-              <article class="skill-panel is-active" data-skill-panel="product"><p>01 / Product engineering</p><h3>Designing and building software around real operational needs.</h3><div class="skill-nodes"><span><i class="devicon-dot-net-plain colored"></i><b>ASP.NET MVC</b><small>Business applications</small></span><span><i class="devicon-laravel-original colored"></i><b>Laravel</b><small>Web products</small></span><span><i class="devicon-nextjs-plain"></i><b>Next.js + React</b><small>Modern interfaces</small></span><span><i class="devicon-electron-original colored"></i><b>Electron</b><small>Desktop workflows</small></span></div><footer><span>What this enables</span><p>SaaS platforms · Internal systems · E-commerce · Cross-platform applications</p></footer></article>
-              <article class="skill-panel" data-skill-panel="fullstack"><p>02 / Full-stack systems</p><h3>Connecting polished interfaces with robust application logic and data.</h3><div class="skill-nodes"><span><i class="devicon-javascript-plain colored"></i><b>JavaScript</b><small>Frontend</small></span><span><i class="devicon-csharp-plain colored"></i><b>C#</b><small>Backend</small></span><span><i class="devicon-mysql-original colored"></i><b>MySQL</b><small>Database</small></span><span><i class="devicon-postman-plain colored"></i><b>APIs</b><small>Integration</small></span></div><footer><span>Supporting stack</span><p>HTML · CSS/SCSS · Bootstrap · jQuery · CodeIgniter · SQL Server</p></footer></article>
-              <article class="skill-panel" data-skill-panel="delivery"><p>03 / Technical delivery</p><h3>Keeping people, decisions, and implementation moving toward launch.</h3><div class="skill-nodes"><span><i class="devicon-github-original"></i><b>Collaboration</b><small>Requirements</small></span><span><i class="devicon-git-plain colored"></i><b>Version control</b><small>Reliable workflow</small></span><span><i class="devicon-figma-plain colored"></i><b>Design handoff</b><small>UI implementation</small></span><span><i class="devicon-postman-plain colored"></i><b>Testing</b><small>API validation</small></span></div><footer><span>Delivery practice</span><p>Documentation · Progress monitoring · Debugging · Deployment · Support</p></footer></article>
-              <article class="skill-panel" data-skill-panel="growth"><p>04 / Growth &amp; quality</p><h3>Making digital products faster, clearer, discoverable, and easier to use.</h3><div class="skill-nodes"><span><i class="devicon-google-plain colored"></i><b>SEO</b><small>Visibility</small></span><span><i class="devicon-chrome-plain colored"></i><b>Performance</b><small>Speed</small></span><span><i class="devicon-figma-plain colored"></i><b>UI/UX</b><small>Usability</small></span><span><i class="devicon-google-plain colored"></i><b>Analytics</b><small>Insight</small></span></div><footer><span>Quality focus</span><p>Accessibility · Responsive design · Functional testing · Search Console</p></footer></article>
-            </div>
+          <div class="capability-map section-reveal" data-section-reveal data-skill-system role="tablist" aria-label="Capability areas">
+              {skillAreas.map((area, index) => (
+                <div class="capability-unit">
+                  <button
+                    class:list={['capability-tab', { 'is-active': index === 0 }]}
+                    type="button"
+                    role="tab"
+                    id={`skill-tab-${area.id}`}
+                    aria-selected={index === 0 ? 'true' : 'false'}
+                    aria-expanded={index === 0 ? 'true' : 'false'}
+                    aria-controls={`skill-panel-${area.id}`}
+                    tabindex={index === 0 ? '0' : '-1'}
+                    data-skill-tab={area.id}
+                  >
+                    <span class="capability-number">{String(index + 1).padStart(2, '0')}</span>
+                    <i class={`capability-tab-icon accent-${area.accent}`} aria-hidden="true"><svg viewBox="0 0 24 24"><path d={area.icon}></path></svg></i>
+                    <span class="capability-tab-copy"><b>{area.label}</b><small>{area.short}</small></span>
+                    <svg class="capability-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+                  </button>
+                  <article
+                    class:list={['capability-panel', { 'is-active': index === 0 }]}
+                    id={`skill-panel-${area.id}`}
+                    role="tabpanel"
+                    aria-labelledby={`skill-tab-${area.id}`}
+                    tabindex="0"
+                    data-skill-panel={area.id}
+                    hidden={index !== 0}
+                  >
+                    <p class="capability-eyebrow">{String(index + 1).padStart(2, '0')} / {area.label}</p>
+                    <h3>{area.heading}</h3>
+                    <p class="capability-summary">{area.summary}</p>
+                    <div class="capability-content">
+                      <div class="capability-core">
+                        <span class="capability-label">Core capabilities</span>
+                        <div class="capability-skills">
+                          {area.skills.map(([name, icon]) => (
+                            <span><SkillIcon icon={icon} /><b>{name}</b></span>
+                          ))}
+                        </div>
+                      </div>
+                      <div class="capability-evidence">
+                        <span class="capability-label">Applied in practice</span>
+                        <ul>{area.evidence.map((item) => <li>{item}</li>)}</ul>
+                      </div>
+                    </div>
+                    <footer><span>What this supports</span><p>{area.outcome}</p></footer>
+                  </article>
+                </div>
+              ))}
           </div>
-          <div class="tech-stack section-reveal" data-section-reveal aria-label="Technology stack and tools">
-            <div class="tech-stack-heading"><span>Technology stack</span><p>Languages, frameworks, platforms, and tools used across delivery.</p></div>
-            <div class="tech-marquee" aria-hidden="true"><div class="tech-track">{[0,1].map(copy=><div class="tech-sequence" data-copy={copy}>{developmentTech.map(([name,icon])=><span><i class={icon}></i>{name}</span>)}</div>)}</div></div>
-            <div class="tech-marquee reverse" aria-hidden="true"><div class="tech-track">{[0,1].map(copy=><div class="tech-sequence" data-copy={copy}>{deliveryTools.map(([name,icon])=><span><i class={icon}></i>{name}</span>)}</div>)}</div></div>
-          </div>
+          <section class="stack-index section-reveal" data-section-reveal aria-labelledby="stack-index-title">
+            <header><div><p class="stack-index-kicker">Technology index</p><h3 id="stack-index-title">The complete working toolkit.</h3></div><p>Languages, frameworks, platforms, integrations, and delivery tools represented from my professional experience.</p></header>
+            <div class="stack-groups">
+              {stackGroups.map((group, groupIndex) => (
+                <article class="stack-row">
+                  <h4><span>{String(groupIndex + 1).padStart(2, '0')}</span>{group.label}</h4>
+                  <div>{group.items.map(([name, icon]) => <span><SkillIcon icon={icon} /><b>{name}</b></span>)}</div>
+                </article>
+              ))}
+            </div>
+          </section>
         </div>
       </section>
       <section class="contact-section" id="contact" aria-labelledby="contact-title">
@@ -332,7 +384,7 @@ const deliveryTools = [
       function type(){if(!typed||reduced){if(typed)typed.textContent=phrases[0];return}const current=phrases[phrase];typed.textContent=current.slice(0,char);if(!deleting&&char<current.length){char++;setTimeout(type,65)}else if(!deleting){deleting=true;setTimeout(type,1500)}else if(char>0){char--;setTimeout(type,35)}else{deleting=false;phrase=(phrase+1)%phrases.length;setTimeout(type,280)}}setTimeout(type,900);
       const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('[data-section-reveal]').forEach(el=>observer.observe(el));
       const careerList=document.querySelector('[data-career-list]');const careerItems=[...document.querySelectorAll('.career-item')];const careerObserver=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('is-active',entry.isIntersecting)),{rootMargin:'-32% 0px -42%',threshold:0});careerItems.forEach(item=>careerObserver.observe(item));
-      document.querySelectorAll('[data-skill-system]').forEach(system=>{const tabs=[...system.querySelectorAll('[data-skill-tab]')];const panels=[...system.querySelectorAll('[data-skill-panel]')];tabs.forEach(tab=>tab.addEventListener('click',()=>{const key=tab.dataset.skillTab;tabs.forEach(item=>{const active=item===tab;item.classList.toggle('is-active',active);item.setAttribute('aria-selected',String(active))});panels.forEach(panel=>panel.classList.toggle('is-active',panel.dataset.skillPanel===key))}))});
+      document.querySelectorAll('[data-skill-system]').forEach(system=>{const tabs=[...system.querySelectorAll('[data-skill-tab]')];const panels=[...system.querySelectorAll('[data-skill-panel]')];const activate=tab=>{const key=tab.dataset.skillTab;tabs.forEach(item=>{const active=item===tab;item.classList.toggle('is-active',active);item.setAttribute('aria-selected',String(active));item.setAttribute('aria-expanded',String(active));item.tabIndex=active?0:-1});panels.forEach(panel=>{const active=panel.dataset.skillPanel===key;panel.classList.toggle('is-active',active);panel.hidden=!active})};tabs.forEach((tab,index)=>{tab.addEventListener('click',()=>activate(tab));tab.addEventListener('keydown',event=>{let targetIndex=null;if(event.key==='ArrowRight'||event.key==='ArrowDown')targetIndex=(index+1)%tabs.length;if(event.key==='ArrowLeft'||event.key==='ArrowUp')targetIndex=(index-1+tabs.length)%tabs.length;if(event.key==='Home')targetIndex=0;if(event.key==='End')targetIndex=tabs.length-1;if(targetIndex===null)return;event.preventDefault();tabs[targetIndex].focus();activate(tabs[targetIndex])})})});
       const counterObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)return;const target=Number(entry.target.dataset.count);const start=performance.now();const duration=1100;const update=now=>{const progress=Math.min(1,(now-start)/duration);entry.target.textContent=String(Math.round(target*(1-Math.pow(1-progress,3))));if(progress<1)requestAnimationFrame(update)};requestAnimationFrame(update);counterObserver.unobserve(entry.target)}),{threshold:.7});document.querySelectorAll('[data-count]').forEach(counter=>counterObserver.observe(counter));
       const filterButtons=[...document.querySelectorAll('[data-project-filter]')];const archiveCards=[...document.querySelectorAll('[data-archive-card]')];const archiveGrid=document.querySelector('[data-project-grid]');const loadProjects=document.querySelector('[data-load-projects]');const projectStatus=document.querySelector('[data-project-status]');let activeFilter='all';let visibleProjects=6;let archiveInitialized=false;const updateProjects=(animateFrom=0)=>{const matching=archiveCards.filter(card=>activeFilter==='all'||card.dataset.category===activeFilter);const oldHeight=archiveInitialized?archiveGrid?.offsetHeight||0:0;archiveCards.forEach(card=>{card.hidden=true;card.classList.remove('filter-in')});const shownCards=matching.slice(0,visibleProjects);shownCards.forEach(card=>card.hidden=false);if(archiveGrid&&!reduced&&archiveInitialized){archiveGrid.style.height='auto';const newHeight=archiveGrid.offsetHeight;archiveGrid.style.height=`${oldHeight}px`;archiveGrid.offsetHeight;archiveGrid.style.height=`${newHeight}px`;archiveGrid.ontransitionend=event=>{if(event.propertyName==='height'){archiveGrid.style.height='auto';archiveGrid.ontransitionend=null}}}else if(archiveGrid){archiveGrid.style.height='auto'}shownCards.slice(animateFrom).forEach((card,index)=>{card.style.setProperty('--archive-delay',`${Math.min(index,5)*45}ms`);requestAnimationFrame(()=>card.classList.add('filter-in'))});const shown=shownCards.length;if(projectStatus)projectStatus.textContent=`Showing ${shown} of ${matching.length} projects`;if(loadProjects)loadProjects.hidden=shown>=matching.length;archiveInitialized=true};filterButtons.forEach(button=>button.addEventListener('click',()=>{activeFilter=button.dataset.projectFilter;visibleProjects=6;filterButtons.forEach(item=>{const active=item===button;item.classList.toggle('is-active',active);item.setAttribute('aria-selected',String(active))});updateProjects(0)}));loadProjects?.addEventListener('click',()=>{const previouslyVisible=visibleProjects;visibleProjects+=6;updateProjects(previouslyVisible)});updateProjects(0);
       const projectDialog=document.querySelector('[data-project-dialog]');const projectButtons=[...document.querySelectorAll('[data-project-open]')];let activeProject=0;const showProject=index=>{const button=projectButtons[index];if(!button||!projectDialog)return;activeProject=index;projectDialog.querySelector('[data-dialog-image]').src=button.dataset.image;projectDialog.querySelector('[data-dialog-image]').alt=`${button.dataset.name} website screenshot`;projectDialog.querySelector('[data-dialog-category]').textContent=button.dataset.category;projectDialog.querySelector('[data-dialog-title]').textContent=button.dataset.name;projectDialog.querySelector('[data-dialog-type]').textContent=button.dataset.type;projectDialog.querySelector('[data-dialog-summary]').textContent=button.dataset.summary;projectDialog.querySelector('[data-dialog-link]').href=button.dataset.url;if(!projectDialog.open)projectDialog.showModal()};projectButtons.forEach((button,index)=>button.addEventListener('click',()=>showProject(index)));document.querySelector('[data-dialog-close]')?.addEventListener('click',()=>projectDialog?.close());document.querySelector('[data-dialog-previous]')?.addEventListener('click',()=>showProject((activeProject-1+projectButtons.length)%projectButtons.length));document.querySelector('[data-dialog-next]')?.addEventListener('click',()=>showProject((activeProject+1)%projectButtons.length));projectDialog?.addEventListener('click',event=>{if(event.target===projectDialog)projectDialog.close()});

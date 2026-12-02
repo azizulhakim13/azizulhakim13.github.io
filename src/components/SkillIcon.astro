@@ -1,0 +1,69 @@
+---
+import { faOpenai } from '@fortawesome/free-brands-svg-icons';
+import {
+  siAxios,
+  siDropbox,
+  siGoogleanalytics,
+  siGoogledrive,
+  siGooglegemini,
+  siGooglesearchconsole,
+  siJsonwebtokens,
+  siPaddle,
+  siPwa,
+  siRss
+} from 'simple-icons';
+
+interface Props {
+  icon: string;
+}
+
+const { icon } = Astro.props;
+const simpleIcon = (source: { path: string; hex: string }) => ({ viewBox: '0 0 24 24', path: source.path, color: `#${source.hex}` });
+const fontAwesomeIcon = (source: typeof faOpenai, color: string) => ({
+  viewBox: `0 0 ${source.icon[0]} ${source.icon[1]}`,
+  path: source.icon[4] as string,
+  color
+});
+const semanticIcon = (path: string, color = '#5f82aa') => ({ viewBox: '0 0 24 24', path, color, stroke: true });
+
+const vectorIcons = {
+  api: semanticIcon('M8 8 4 12l4 4m8-8 4 4-4 4m-2-11-4 14', '#ed7a3a'),
+  sync: semanticIcon('M20 7h-5V2M4 17h5v5m10.2-10A7.5 7.5 0 0 0 6.1 6L4 8m16 8-2.1 2A7.5 7.5 0 0 1 4.8 12', '#16a09a'),
+  reporting: semanticIcon('M5 20V10m7 10V4m7 16v-7M3 20h18', '#6d5bd0'),
+  payment: semanticIcon('M3 7h18v11H3zM3 10h18m-14 5h4', '#d58718'),
+  requirements: semanticIcon('M8 4h8m-7-2h6v4H9zM6 4H4v18h16V4h-2m-10 9 2 2 4-5', '#2570d8'),
+  planning: semanticIcon('M5 5h14v16H5zM8 3v4m8-4v4M5 9h14m-11 4h3m-3 4h6', '#7050ce'),
+  communication: semanticIcon('M4 5h16v12H9l-5 4V5Zm4 5h8m-8 3h5', '#13928b'),
+  documentation: semanticIcon('M6 3h9l3 3v15H6zM14 3v4h4M9 12h6m-6 4h6', '#537296'),
+  testing: semanticIcon('M5 4h14v16H5zM8 9l2 2 5-5m-7 9h8', '#cf594a'),
+  ux: semanticIcon('m4 8 8-5 8 5-8 5-8-5Zm0 5 8 5 8-5m-16 5 8 4 8-4', '#7455ce'),
+  seo: semanticIcon('m15 15 5 5m-2-11a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-9 0 2 2 4-4', '#2580b8'),
+  openai: fontAwesomeIcon(faOpenai, '#10a37f'),
+  codex: fontAwesomeIcon(faOpenai, '#5c72d8'),
+  paddle: simpleIcon(siPaddle),
+  googleDrive: simpleIcon(siGoogledrive),
+  dropbox: simpleIcon(siDropbox),
+  gemini: simpleIcon(siGooglegemini),
+  analytics: simpleIcon(siGoogleanalytics),
+  searchConsole: simpleIcon(siGooglesearchconsole),
+  axios: simpleIcon(siAxios),
+  jwt: simpleIcon(siJsonwebtokens),
+  pwa: simpleIcon(siPwa),
+  rss: simpleIcon(siRss)
+};
+
+const vector = icon.startsWith('vector:') ? vectorIcons[icon.slice(7) as keyof typeof vectorIcons] : undefined;
+---
+
+{vector ? (
+  <svg
+    class:list={['skill-vector-icon', { 'is-stroke': 'stroke' in vector && vector.stroke }]}
+    viewBox={vector.viewBox}
+    aria-hidden="true"
+    style={`color:${vector.color}`}
+  >
+    <path d={vector.path}></path>
+  </svg>
+) : (
+  <i class={icon} aria-hidden="true"></i>
+)}
