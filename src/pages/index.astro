@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import 'lenis/dist/lenis.css';
 import 'devicon/devicon.min.css';
+import { faGithub, faLinkedinIn, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { projects, projectCategories } from '../data/projects';
 const base = import.meta.env.BASE_URL;
 const realPhoto = `${base}assets/images/azizul-hakim-hero-refined.png`;
@@ -9,6 +10,10 @@ const avatarPhoto = `${base}assets/images/azizul-hakim-avatar-balanced.png`;
 const resume = `${base}assets/documents/md-azizul-hakim-resume.pdf`;
 const projectImage = (image: string) => `${base}${image}`;
 const categoryName = Object.fromEntries(projectCategories.map((category) => [category.id, category.label]));
+const brandIcon = (icon: typeof faGithub) => ({ viewBox: `0 0 ${icon.icon[0]} ${icon.icon[1]}`, path: icon.icon[4] as string });
+const githubIcon = brandIcon(faGithub);
+const linkedinIcon = brandIcon(faLinkedinIn);
+const whatsappIcon = brandIcon(faWhatsapp);
 const siteUrl = new URL(import.meta.env.BASE_URL, Astro.site);
 const pageTitle = 'MD. Azizul Hakim | Software Engineer & Full-Stack Developer';
 const pageDescription = 'Portfolio of MD. Azizul Hakim, a Dhaka-based software engineer building dependable web applications, SaaS platforms, e-commerce systems, and business software.';
@@ -36,6 +41,16 @@ const structuredData = {
       jobTitle: 'Software Engineer',
       email: 'mailto:mah.azizulhakim.sust@gmail.com',
       address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
+      alumniOf: [
+        { '@type': 'CollegeOrUniversity', name: 'Shahjalal University of Science and Technology', alternateName: 'SUST' },
+        { '@type': 'EducationalOrganization', name: 'Govt. Science College' },
+        { '@type': 'EducationalOrganization', name: 'Govt. Kalachandpur High School and College' }
+      ],
+      hasCredential: [
+        { '@type': 'EducationalOccupationalCredential', credentialCategory: "Bachelor's degree", name: 'B.Sc. in Computer Science and Engineering' },
+        { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Higher Secondary Certificate', name: 'HSC in Science' },
+        { '@type': 'EducationalOccupationalCredential', credentialCategory: 'Secondary School Certificate', name: 'SSC in Science' }
+      ],
       sameAs: [
         'https://github.com/azizulhakim13',
         'https://www.linkedin.com/in/engazizulhakim'
@@ -114,12 +129,17 @@ const deliveryTools = [
           <span class="identity-copy"><strong>MD. Azizul Hakim</strong><small>Software Engineer</small></span>
         </a>
         <nav class="desktop-nav" aria-label="Primary navigation"><a href="#work">Work</a><a href="#experience">Experience</a><a href={resume} target="_blank" rel="noreferrer">CV</a></nav>
-        <a class="contact-link magnetic" href="mailto:mah.azizulhakim.sust@gmail.com"><span>Start a conversation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
+        <nav class="header-socials" aria-label="Social profiles">
+          <a class="social-linkedin" href="https://linkedin.com/in/engazizulhakim" target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><svg viewBox={linkedinIcon.viewBox} aria-hidden="true"><path d={linkedinIcon.path}></path></svg></a>
+          <a class="social-github" href="https://github.com/azizulhakim13" target="_blank" rel="noreferrer" aria-label="GitHub profile"><svg viewBox={githubIcon.viewBox} aria-hidden="true"><path d={githubIcon.path}></path></svg></a>
+          <a class="social-whatsapp" href="https://wa.me/8801521218247" target="_blank" rel="noreferrer" aria-label="Contact on WhatsApp"><svg viewBox={whatsappIcon.viewBox} aria-hidden="true"><path d={whatsappIcon.path}></path></svg></a>
+        </nav>
+        <a class="contact-link magnetic" href="#contact"><i aria-hidden="true"></i><span>Start a conversation</span></a>
         <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false" data-menu><span></span><span></span></button>
       </div>
     </header>
 
-    <div class="mobile-nav" id="mobile-nav" aria-hidden="true" data-mobile-nav><nav aria-label="Mobile navigation"><a href="#home">Home</a><a href="#work">Selected work</a><a href="#experience">Experience</a><a href={resume} target="_blank" rel="noreferrer">Download CV</a><a href="mailto:mah.azizulhakim.sust@gmail.com">Contact</a></nav></div>
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true" data-mobile-nav><nav aria-label="Mobile navigation"><a href="#home">Home</a><a href="#work">Selected work</a><a href="#experience">Experience</a><a href={resume} target="_blank" rel="noreferrer">Download CV</a><a href="#contact">Contact</a><div class="mobile-socials" aria-label="Social profiles"><a href="https://linkedin.com/in/engazizulhakim" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/azizulhakim13" target="_blank" rel="noreferrer">GitHub</a><a href="https://wa.me/8801521218247" target="_blank" rel="noreferrer">WhatsApp</a></div></nav></div>
 
     <main id="main">
       <section class="hero" id="home" aria-labelledby="hero-title">
@@ -156,7 +176,7 @@ const deliveryTools = [
             <div class="pixel-field" aria-hidden="true"></div>
           </div>
         </div>
-        <div class="shell hero-footer reveal delay-5"><div><a href="https://github.com/azizulhakim13" target="_blank" rel="noreferrer">GitHub</a><a href="https://linkedin.com/in/engazizulhakim" target="_blank" rel="noreferrer">LinkedIn</a></div><p>Scroll to explore</p><a class="scroll-button" href="#work" aria-label="Scroll to selected work"><svg viewBox="0 0 24 24"><path d="M12 4v16m0 0 6-6m-6 6-6-6" /></svg></a></div>
+        <div class="shell hero-footer reveal delay-5"><p>Scroll to explore</p><a class="scroll-button" href="#work" aria-label="Scroll to selected work"><svg viewBox="0 0 24 24"><path d="M12 4v16m0 0 6-6m-6 6-6-6" /></svg></a></div>
       </section>
       <section class="portfolio-showcase" id="work" aria-labelledby="work-title">
         <div class="shell">
@@ -196,7 +216,6 @@ const deliveryTools = [
             <h2 id="experience-title">A career shaped by <span>building and delivering.</span></h2>
             <p>From hands-on development to coordinating clients and cross-functional teams, my work stays connected to practical outcomes.</p>
             <div class="experience-summary"><strong>2022—Now</strong><span>Software engineering, web development, and digital project delivery.</span></div>
-            <div class="experience-scroll-cue" aria-hidden="true"><i><span></span></i><small>Scroll through experience</small></div>
           </header>
 
           <div class="career-list" aria-label="Professional experience" data-career-list>
@@ -226,6 +245,16 @@ const deliveryTools = [
             </article>
             <div class="freelance-note section-reveal" data-section-reveal><span>Alongside these roles · 2022—Present</span><p><strong>Helping businesses turn ideas and requirements into practical digital solutions</strong>—working independently with clients from planning and development through launch and ongoing support.</p></div>
           </div>
+        </div>
+        <div class="shell education-shell">
+            <section class="education-panel section-reveal" data-section-reveal aria-labelledby="education-title">
+              <header class="education-header"><div class="education-title-group"><div class="education-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5Z"></path><path d="M7 12v4c2.8 2.1 7.2 2.1 10 0v-4M21 9v6"></path></svg></div><div><p>Education</p><h3 id="education-title">Academic foundation.</h3></div></div><p class="education-intro">Computer Science and Engineering, supported by a consistent science-focused academic track.</p></header>
+              <ol class="education-timeline">
+                <li class="education-primary"><div class="education-period">2017—2022</div><div class="education-detail"><h4>B.Sc. in Computer Science and Engineering</h4><p>Shahjalal University of Science and Technology <strong>SUST</strong></p><span>Sylhet, Bangladesh</span></div></li>
+                <li><div class="education-period">2014—2016</div><div class="education-detail"><h4>Higher Secondary Certificate (HSC), Science</h4><p>Govt. Science College</p><span>Dhaka, Bangladesh</span></div></li>
+                <li><div class="education-period">2012—2014</div><div class="education-detail"><h4>Secondary School Certificate (SSC), Science</h4><p>Govt. Kalachandpur High School and College</p><span>Dhaka, Bangladesh</span></div></li>
+              </ol>
+            </section>
         </div>
       </section>
       <section class="capabilities-section" id="capabilities" aria-labelledby="capabilities-title">
@@ -285,7 +314,7 @@ const deliveryTools = [
               </div>
               <input class="form-honeypot" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <input type="hidden" name="_subject" value="New message from azizulhakim13.github.io" />
-              <div class="form-submit-row"><button type="submit" data-form-submit><span data-submit-text>Send message</span><i aria-hidden="true"></i></button></div>
+              <div class="form-submit-row"><button type="submit" data-form-submit><span data-submit-text>Send message</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m4 7 8 6 8-6"></path></svg><i aria-hidden="true"></i></button></div>
               <p class="form-feedback" role="status" aria-live="polite" data-form-status></p>
             </form>
             <div class="contact-orbit" aria-hidden="true"><i></i></div>
