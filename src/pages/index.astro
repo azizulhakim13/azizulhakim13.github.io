@@ -15,7 +15,7 @@ const categoryName = Object.fromEntries(projectCategories.map((category) => [cat
 const siteUrl = new URL(import.meta.env.BASE_URL, Astro.site);
 const pageTitle = 'MD. Azizul Hakim | Software Engineer & Full-Stack Developer';
 const pageDescription = 'Portfolio of MD. Azizul Hakim, a Dhaka-based software engineer delivering full-stack web applications, SaaS, e-commerce, APIs, and business software.';
-const socialImage = new URL(`${base}assets/images/azizul-hakim-social-card.png`, Astro.site);
+const socialImage = new URL(`${base}assets/images/azizul-hakim-avatar-current.png`, Astro.site);
 const profileImage = new URL(`${base}assets/images/azizul-hakim-profile-natural.webp`, Astro.site);
 const resumeUrl = new URL(resume, Astro.site);
 const structuredData = {
@@ -38,9 +38,9 @@ const structuredData = {
       '@id': `${siteUrl}#primaryimage`,
       url: socialImage.href,
       contentUrl: socialImage.href,
-      width: 1200,
-      height: 630,
-      caption: 'MD. Azizul Hakim — Software Engineer',
+      width: 800,
+      height: 800,
+      caption: 'Portrait of MD. Azizul Hakim',
       representativeOfPage: true
     },
     {
@@ -129,17 +129,17 @@ const skillAreas = [
     <meta property="og:image" content={socialImage} />
     <meta property="og:image:secure_url" content={socialImage} />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="MD. Azizul Hakim — Software Engineer portfolio" />
+    <meta property="og:image:width" content="800" />
+    <meta property="og:image:height" content="800" />
+    <meta property="og:image:alt" content="Portrait of software engineer MD. Azizul Hakim" />
     <meta property="profile:first_name" content="Azizul" />
     <meta property="profile:last_name" content="Hakim" />
 
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={socialImage} />
-    <meta name="twitter:image:alt" content="MD. Azizul Hakim — Software Engineer portfolio" />
+    <meta name="twitter:image:alt" content="Portrait of software engineer MD. Azizul Hakim" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
