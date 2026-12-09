@@ -1,9 +1,11 @@
 {
   "name": "MD. Azizul Hakim — Portfolio",
   "short_name": "Azizul Hakim",
-  "description": "Software engineering portfolio of MD. Azizul Hakim.",
+  "description": "Software engineering portfolio of MD. Azizul Hakim, focused on end-to-end digital product delivery.",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
+  "lang": "en-BD",
   "display": "standalone",
   "background_color": "#f5f7fa",
   "theme_color": "#f5f7fa",
@@ -13,12 +15,6 @@
       "sizes": "800x800",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "/assets/images/azizul-hakim-avatar-current.png",
-      "sizes": "800x800",
-      "type": "image/png",
-      "purpose": "maskable"
     }
   ]
 }

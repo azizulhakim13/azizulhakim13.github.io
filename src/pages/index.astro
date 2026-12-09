@@ -14,8 +14,9 @@ const projectImage = (image: string) => `${base}${image}`;
 const categoryName = Object.fromEntries(projectCategories.map((category) => [category.id, category.label]));
 const siteUrl = new URL(import.meta.env.BASE_URL, Astro.site);
 const pageTitle = 'MD. Azizul Hakim | Software Engineer & Full-Stack Developer';
-const pageDescription = 'Portfolio of MD. Azizul Hakim, a Dhaka-based software engineer building dependable web applications, SaaS platforms, e-commerce systems, and business software.';
-const socialImage = new URL(`${base}assets/images/azizul-hakim-avatar-current.png`, Astro.site);
+const pageDescription = 'Portfolio of MD. Azizul Hakim, a Dhaka-based software engineer delivering full-stack web applications, SaaS, e-commerce, APIs, and business software.';
+const socialImage = new URL(`${base}assets/images/azizul-hakim-social-card.png`, Astro.site);
+const profileImage = new URL(`${base}assets/images/azizul-hakim-profile-natural.webp`, Astro.site);
 const resumeUrl = new URL(resume, Astro.site);
 const structuredData = {
   '@context': 'https://schema.org',
@@ -25,18 +26,36 @@ const structuredData = {
       '@id': `${siteUrl}#profile`,
       url: siteUrl.href,
       name: pageTitle,
+      headline: 'Software engineer delivering end-to-end digital products',
       description: pageDescription,
-      inLanguage: 'en',
+      inLanguage: 'en-BD',
+      primaryImageOfPage: { '@id': `${siteUrl}#primaryimage` },
       mainEntity: { '@id': `${siteUrl}#person` },
       isPartOf: { '@id': `${siteUrl}#website` }
+    },
+    {
+      '@type': 'ImageObject',
+      '@id': `${siteUrl}#primaryimage`,
+      url: socialImage.href,
+      contentUrl: socialImage.href,
+      width: 1200,
+      height: 630,
+      caption: 'MD. Azizul Hakim — Software Engineer',
+      representativeOfPage: true
     },
     {
       '@type': 'Person',
       '@id': `${siteUrl}#person`,
       name: 'MD. Azizul Hakim',
       url: siteUrl.href,
-      image: socialImage.href,
+      image: {
+        '@type': 'ImageObject',
+        url: profileImage.href,
+        contentUrl: profileImage.href,
+        caption: 'MD. Azizul Hakim'
+      },
       jobTitle: 'Software Engineer',
+      description: pageDescription,
       email: 'mailto:mah.azizulhakim.sust@gmail.com',
       address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
       alumniOf: [
@@ -54,15 +73,17 @@ const structuredData = {
         'https://www.linkedin.com/in/engazizulhakim'
       ],
       knowsAbout: ['Full-stack development', 'Web applications', 'SaaS', 'E-commerce', 'Laravel', 'Next.js', 'Vue.js', 'ASP.NET Core', 'REST APIs', 'SQL Server', 'SEO', 'Software delivery'],
-      subjectOf: resumeUrl.href
+      subjectOf: resumeUrl.href,
+      mainEntityOfPage: { '@id': `${siteUrl}#profile` }
     },
     {
       '@type': 'WebSite',
       '@id': `${siteUrl}#website`,
       url: siteUrl.href,
-      name: 'MD. Azizul Hakim — Portfolio',
+      name: 'MD. Azizul Hakim',
+      alternateName: 'Azizul Hakim Portfolio',
       description: pageDescription,
-      inLanguage: 'en',
+      inLanguage: 'en-BD',
       publisher: { '@id': `${siteUrl}#person` }
     }
   ]
@@ -77,13 +98,15 @@ const skillAreas = [
 ];
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en-BD">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <meta name="author" content="MD. Azizul Hakim" />
+    <meta name="creator" content="MD. Azizul Hakim" />
+    <meta name="application-name" content="MD. Azizul Hakim" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -91,30 +114,32 @@ const skillAreas = [
     <meta name="theme-color" content="#f5f7fa" />
     <meta name="color-scheme" content="light" />
     <link rel="canonical" href={siteUrl} />
-    <link rel="icon" type="image/png" href={avatarPhoto} />
+    <link rel="alternate" hreflang="en-BD" href={siteUrl} />
+    <link rel="alternate" hreflang="x-default" href={siteUrl} />
+    <link rel="icon" type="image/png" sizes="800x800" href={avatarPhoto} />
     <link rel="apple-touch-icon" href={avatarPhoto} />
     <link rel="manifest" href={`${base}site.webmanifest`} />
 
     <meta property="og:type" content="profile" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:site_name" content="MD. Azizul Hakim — Portfolio" />
+    <meta property="og:site_name" content="MD. Azizul Hakim" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={siteUrl} />
     <meta property="og:image" content={socialImage} />
     <meta property="og:image:secure_url" content={socialImage} />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="800" />
-    <meta property="og:image:height" content="800" />
-    <meta property="og:image:alt" content="Portrait of software engineer MD. Azizul Hakim" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MD. Azizul Hakim — Software Engineer portfolio" />
     <meta property="profile:first_name" content="Azizul" />
     <meta property="profile:last_name" content="Hakim" />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={socialImage} />
-    <meta name="twitter:image:alt" content="Portrait of software engineer MD. Azizul Hakim" />
+    <meta name="twitter:image:alt" content="MD. Azizul Hakim — Software Engineer portfolio" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
