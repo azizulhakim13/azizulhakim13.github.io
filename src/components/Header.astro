@@ -1,0 +1,553 @@
+---
+import { faGithub, faLinkedinIn, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
+
+interface Props {
+  base: string;
+  avatarSrc: string;
+  resumeUrl: string;
+}
+
+const { base, avatarSrc, resumeUrl } = Astro.props;
+
+const brandIcon = (icon: typeof faGithub) => ({
+  viewBox: `0 0 ${icon.icon[0]} ${icon.icon[1]}`,
+  path: icon.icon[4] as string
+});
+
+const githubIcon = brandIcon(faGithub);
+const linkedinIcon = brandIcon(faLinkedinIn);
+const whatsappIcon = brandIcon(faWhatsapp);
+
+const navSections = [
+  { id: 'work', label: 'Work' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'capabilities', label: 'Capabilities' }
+];
+---
+
+<header class="site-header" data-header>
+  <div class="shell header-shell">
+    <div class="header-bar">
+      <a class="identity" href={base} aria-label="MD. Azizul Hakim, home">
+        <span class="avatar">
+          <img src={avatarSrc} width="48" height="48" alt="" decoding="async" />
+        </span>
+        <span class="identity-copy">
+          <strong>MD. Azizul Hakim</strong>
+          <small>Software Engineer</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation" data-scroll-nav>
+        <span class="nav-pill" aria-hidden="true" data-nav-pill></span>
+        {navSections.map((item) => (
+          <a href={`#${item.id}`} data-nav-link={item.id}>{item.label}</a>
+        ))}
+        <a href={resumeUrl} target="_blank" rel="noreferrer">CV</a>
+      </nav>
+
+      <div class="header-actions">
+        <nav class="header-socials" aria-label="Social profiles">
+          <a class="social-linkedin" href="https://linkedin.com/in/engazizulhakim" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
+            <svg viewBox={linkedinIcon.viewBox} aria-hidden="true"><path d={linkedinIcon.path}></path></svg>
+          </a>
+          <a class="social-github" href="https://github.com/azizulhakim13" target="_blank" rel="noreferrer" aria-label="GitHub profile">
+            <svg viewBox={githubIcon.viewBox} aria-hidden="true"><path d={githubIcon.path}></path></svg>
+          </a>
+          <a class="social-whatsapp" href="https://wa.me/8801521218247" target="_blank" rel="noreferrer" aria-label="Contact on WhatsApp">
+            <svg viewBox={whatsappIcon.viewBox} aria-hidden="true"><path d={whatsappIcon.path}></path></svg>
+          </a>
+        </nav>
+
+        <a class="contact-link magnetic" href="#contact">
+          <i aria-hidden="true"></i>
+          <span>Start a conversation</span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+          data-menu
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" aria-hidden="true" inert data-mobile-nav>
+  <nav aria-label="Mobile navigation">
+    <a href="#home" style="--nav-i: 0"><span>01</span>Home</a>
+    <a href="#work" style="--nav-i: 1"><span>02</span>Selected work</a>
+    <a href="#experience" style="--nav-i: 2"><span>03</span>Experience</a>
+    <a href="#capabilities" style="--nav-i: 3"><span>04</span>Capabilities</a>
+    <a href={resumeUrl} target="_blank" rel="noreferrer" style="--nav-i: 4"><span>05</span>Download CV</a>
+    <a href="#contact" style="--nav-i: 5"><span>06</span>Contact</a>
+    <div class="mobile-socials" aria-label="Social profiles">
+      <a href="https://linkedin.com/in/engazizulhakim" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/azizulhakim13" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="https://wa.me/8801521218247" target="_blank" rel="noreferrer">WhatsApp</a>
+    </div>
+  </nav>
+</div>
+
+<style>
+  .site-header {
+    position: fixed;
+    z-index: 80;
+    inset: 0 0 auto;
+    padding: 18px 0;
+    pointer-events: none;
+    transition: padding 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .site-header.scrolled {
+    padding: 10px 0;
+  }
+
+  .header-shell {
+    pointer-events: auto;
+  }
+
+  .header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 6px 8px 6px 6px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: rgba(245, 247, 250, 0);
+    box-shadow: 0 0 0 rgba(12, 20, 36, 0);
+    transition:
+      background 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      padding 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      backdrop-filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: headerSettle 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .site-header.scrolled .header-bar {
+    padding: 6px 10px 6px 8px;
+    border-color: rgba(12, 20, 36, 0.09);
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow:
+      0 14px 36px rgba(12, 20, 36, 0.08),
+      0 1px 0 rgba(255, 255, 255, 0.85) inset;
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  }
+
+  .identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+    border-radius: 999px;
+  }
+
+  .identity-copy {
+    display: grid;
+    gap: 2px;
+  }
+
+  .identity-copy strong {
+    font: 800 15px / 1.2 'Manrope', sans-serif;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .identity-copy small {
+    color: #5b677b;
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .desktop-nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid rgba(12, 20, 36, 0.07);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.56);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: background 0.35s ease, border-color 0.35s ease;
+  }
+
+  .site-header.scrolled .desktop-nav {
+    border-color: rgba(12, 20, 36, 0.06);
+    background: rgba(242, 246, 251, 0.72);
+  }
+
+  .nav-pill {
+    position: absolute;
+    top: 4px;
+    left: 0;
+    height: calc(100% - 8px);
+    width: var(--pill-w, 0px);
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(12, 20, 36, 0.08);
+    opacity: 0;
+    transform: translateX(var(--pill-x, 0px));
+    transition:
+      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.25s ease;
+    pointer-events: none;
+  }
+
+  .nav-pill.is-visible {
+    opacity: 1;
+  }
+
+  .desktop-nav a {
+    position: relative;
+    z-index: 1;
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: #354052;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    transition: color 0.25s ease;
+  }
+
+  .desktop-nav a:hover,
+  .desktop-nav a.is-active {
+    color: var(--ink);
+  }
+
+  .desktop-nav a.is-active {
+    color: var(--blue);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+  }
+
+  .header-socials {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .header-socials a {
+    position: relative;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid rgba(12, 20, 36, 0.1);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.72);
+    color: #4f5b6d;
+    box-shadow: 0 5px 14px rgba(12, 20, 36, 0.04);
+    transition:
+      color 0.28s ease,
+      border-color 0.28s ease,
+      background 0.28s ease,
+      box-shadow 0.28s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .header-socials a::before {
+    content: '';
+    position: absolute;
+    inset: 50%;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.1;
+    transition: inset 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .header-socials svg {
+    position: relative;
+    width: 17px;
+    height: 17px;
+    fill: currentColor;
+  }
+
+  .header-socials a:hover {
+    transform: translateY(-2px);
+    border-color: currentColor;
+    background: #fff;
+    box-shadow: 0 10px 22px rgba(12, 20, 36, 0.12);
+  }
+
+  .header-socials a:hover::before {
+    inset: 4px;
+  }
+
+  .header-socials .social-linkedin:hover { color: #0a66c2; }
+  .header-socials .social-github:hover { color: #171b22; }
+  .header-socials .social-whatsapp:hover { color: #16a75c; }
+
+  .contact-link {
+    --mx: 0px;
+    --my: 0px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 16px;
+    border: 1px solid rgba(37, 88, 216, 0.22);
+    border-radius: 999px;
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.92), rgba(230, 238, 255, 0.88));
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 22px rgba(37, 88, 216, 0.08);
+    transform: translate3d(var(--mx), var(--my), 0);
+    transition:
+      background 0.28s ease,
+      border-color 0.28s ease,
+      box-shadow 0.28s ease;
+    will-change: transform;
+  }
+
+  .contact-link::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -2px auto -2px -55%;
+    width: 42%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.92), transparent);
+    transform: skewX(-20deg);
+    animation: contactSweep 5.2s ease-in-out infinite;
+  }
+
+  .contact-link i {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1eb775;
+    box-shadow: 0 0 0 4px rgba(30, 183, 117, 0.14);
+  }
+
+  .contact-link i::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 1px solid #1eb775;
+    border-radius: 50%;
+    animation: contactPulse 2.4s ease-out infinite;
+  }
+
+  .contact-link:hover {
+    border-color: rgba(37, 88, 216, 0.45);
+    background: #fff;
+    box-shadow: 0 12px 28px rgba(37, 88, 216, 0.14);
+  }
+
+  .menu-toggle {
+    position: relative;
+    display: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(12, 20, 36, 0.1);
+    border-radius: 50%;
+    background: var(--ink);
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(12, 20, 36, 0.14);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+  }
+
+  .menu-toggle:hover {
+    transform: scale(1.04);
+  }
+
+  .menu-toggle span {
+    position: absolute;
+    width: 17px;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .menu-toggle span:first-child { transform: translateY(-3.5px); }
+  .menu-toggle span:last-child { transform: translateY(3.5px); }
+  .menu-toggle[aria-expanded='true'] span:first-child { transform: rotate(45deg); }
+  .menu-toggle[aria-expanded='true'] span:last-child { transform: rotate(-45deg); }
+
+  .mobile-nav {
+    position: fixed;
+    z-index: 75;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 88px 22px 32px;
+    visibility: hidden;
+    background: radial-gradient(circle at 85% 15%, rgba(73, 198, 194, 0.14), transparent 40%), rgba(12, 20, 36, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.36s ease;
+  }
+
+  .mobile-nav[aria-hidden='false'] {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .mobile-nav nav {
+    display: grid;
+    width: min(500px, 100%);
+  }
+
+  .mobile-nav nav > a {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+    font: 700 clamp(24px, 6.5vw, 36px) / 1.2 'Manrope', sans-serif;
+    letter-spacing: -0.03em;
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--nav-i, 0) * 45ms + 80ms),
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--nav-i, 0) * 45ms + 80ms),
+      color 0.2s ease;
+  }
+
+  .mobile-nav[aria-hidden='false'] nav > a {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mobile-nav nav > a span {
+    color: #79d8ea;
+    font: 700 12px / 1 'DM Sans', sans-serif;
+    letter-spacing: 0.08em;
+  }
+
+  .mobile-nav nav > a:hover {
+    color: #79d8ea;
+  }
+
+  .mobile-socials {
+    display: flex;
+    gap: 10px;
+    margin-top: 26px;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.4s ease 0.36s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.36s;
+  }
+
+  .mobile-nav[aria-hidden='false'] .mobile-socials {
+    opacity: 1;
+    transform: none;
+  }
+
+  .mobile-socials a {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    padding: 12px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    font: 700 14px / 1.2 'DM Sans', sans-serif;
+    transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+  }
+
+  .mobile-socials a:hover {
+    border-color: #79d8ea;
+    background: rgba(121, 216, 234, 0.08);
+    color: #79d8ea;
+  }
+
+  @keyframes headerSettle {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes contactSweep {
+    0%, 62% { left: -55%; }
+    86%, 100% { left: 125%; }
+  }
+
+  @keyframes contactPulse {
+    0% { opacity: 0.45; transform: scale(0.7); }
+    80%, 100% { opacity: 0; transform: scale(1.75); }
+  }
+
+  @media (max-width: 1120px) {
+    .header-socials {
+      display: none;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .desktop-nav,
+    .contact-link {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: grid;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .site-header {
+      padding: 12px 0;
+    }
+
+    .site-header.scrolled {
+      padding: 8px 0;
+    }
+
+    .identity-copy {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header,
+    .header-bar,
+    .nav-pill,
+    .contact-link,
+    .header-socials a,
+    .menu-toggle,
+    .menu-toggle span,
+    .mobile-nav,
+    .mobile-nav nav > a,
+    .mobile-socials {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    .contact-link::before,
+    .contact-link i::after {
+      animation: none !important;
+    }
+  }
+</style>

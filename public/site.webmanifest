@@ -9,13 +9,13 @@
   "theme_color": "#f5f7fa",
   "icons": [
     {
-      "src": "/assets/images/azizul-hakim-avatar-balanced.png",
+      "src": "/assets/images/azizul-hakim-avatar-current.png",
       "sizes": "800x800",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/images/azizul-hakim-avatar-balanced.png",
+      "src": "/assets/images/azizul-hakim-avatar-current.png",
       "sizes": "800x800",
       "type": "image/png",
       "purpose": "maskable"
