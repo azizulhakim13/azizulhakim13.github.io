@@ -29,11 +29,8 @@ const focusPhrases = [
       </div>
 
       <h1 id="hero-title" class="hero-title">
-        <span class="hero-line" style="--d: 100ms">
-          <span>I build <em class="hero-accent">digital products</em></span>
-        </span>
-        <span class="hero-line" style="--d: 190ms">
-          <span>that work in the real world.</span>
+        <span class="hero-title-reveal" style="--d: 100ms">
+          I build <em class="hero-accent">digital products</em> that work in the real world.
         </span>
       </h1>
 
@@ -223,17 +220,10 @@ const focusPhrases = [
     color: var(--ink);
   }
 
-  .hero-line {
-    display: block;
-    overflow: hidden;
-    padding-bottom: 0.06em;
-    margin-bottom: -0.06em;
-  }
-
-  .hero-line > span {
+  .hero-title-reveal {
     display: block;
     opacity: 0;
-    transform: translateY(105%);
+    transform: translateY(24px);
     animation: lineReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) forwards;
   }
 
@@ -1247,7 +1237,7 @@ const focusPhrases = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-line > span,
+    .hero-title-reveal,
     .hero-reveal,
     .hero-stage-reveal {
       opacity: 1 !important;

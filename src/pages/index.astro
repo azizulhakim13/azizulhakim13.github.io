@@ -68,20 +68,12 @@ const structuredData = {
   ]
 };
 const skillAreas = [
-  { id:'backend', label:'Backend & APIs', short:'Server-side systems', accent:'blue', icon:'M4 6h16v12H4zM8 10h3m-3 4h6m3-4h.01', heading:'Building dependable application logic and API services.', summary:'Backend work across SaaS, CMS, e-commerce, and integration-heavy products.', skills:[['PHP','devicon-php-plain colored'],['Laravel','devicon-laravel-original colored'],['CodeIgniter','devicon-codeigniter-plain colored'],['C#','devicon-csharp-plain colored'],['.NET','devicon-dot-net-plain colored'],['REST APIs','vector:api']], evidence:['ASP.NET MVC and ASP.NET Core MVC','ASP.NET Core Web API','Authentication, JWT and Laravel Sanctum'], outcome:'SaaS backends · CMS platforms · E-commerce systems · API services' },
-  { id:'frontend', label:'Frontend & Apps', short:'Web and desktop interfaces', accent:'violet', icon:'M4 5h16v12H4zM8 21h8m-4-4v4', heading:'Turning product requirements and designs into responsive applications.', summary:'Interface implementation for web products, content platforms, commerce, and desktop workflows.', skills:[['HTML5','devicon-html5-plain colored'],['CSS3','devicon-css3-plain colored'],['SCSS','devicon-sass-original colored'],['JavaScript','devicon-javascript-plain colored'],['Vue.js','devicon-vuejs-plain colored'],['Next.js','devicon-nextjs-plain'],['Electron','devicon-electron-original colored'],['Node.js','devicon-nodejs-plain colored'],['Bootstrap','devicon-bootstrap-plain colored']], evidence:['jQuery, Blade, AJAX and Axios','Responsive and cross-device implementation','Electron features and offline workflows'], outcome:'Responsive websites · Product interfaces · PWAs · Cross-platform desktop apps' },
-  { id:'data', label:'Data & Persistence', short:'Storage, ORM and sync', accent:'teal', icon:'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Zm0 0v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6m-16 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6', heading:'Designing reliable data access, storage, and synchronization flows.', summary:'Relational data work supporting reporting, accounts, commerce, productivity, and offline-capable applications.', skills:[['MySQL','devicon-mysql-original colored'],['SQL Server','devicon-microsoftsqlserver-plain colored'],['Eloquent ORM','devicon-laravel-original colored'],['EF Core','devicon-entityframeworkcore-plain colored'],['Data sync','vector:sync'],['Reporting','vector:reporting']], evidence:['Relational schema and application data','Cloud and offline synchronization','Reporting and productivity data flows'], outcome:'Structured storage · Reliable data access · Reporting · Cross-device synchronization' },
-  { id:'integrations', label:'Cloud & Integrations', short:'Billing, storage and services', accent:'amber', icon:'M7 18a4 4 0 0 1-.8-7.9A6 6 0 0 1 17.7 8 5 5 0 0 1 18 18H7Zm5-8v8m-3-3 3 3 3-3', heading:'Connecting products with cloud storage, billing, and external services.', summary:'Practical integration work across subscriptions, payments, file storage, and third-party APIs.', skills:[['AWS S3','devicon-amazonwebservices-plain-wordmark colored'],['Paddle','vector:paddle'],['SSLCommerz','vector:payment'],['Google Drive API','vector:googleDrive'],['Dropbox API','vector:dropbox'],['REST APIs','vector:api']], evidence:['Subscription management and Paddle Billing','AWS S3, Google Drive and Dropbox storage','Payment and third-party service integration'], outcome:'Cloud files · Subscription billing · Payments · External service connectivity' },
-  { id:'delivery', label:'Delivery & Quality', short:'Requirements through support', accent:'coral', icon:'M5 4h14v16H5zM8 9h8m-8 4h8m-8 4h5', heading:'Keeping requirements, implementation, and delivery aligned.', summary:'Hands-on coordination from understanding the need through development, validation, launch, and maintenance.', skills:[['Requirements','vector:requirements'],['Task planning','vector:planning'],['Client communication','vector:communication'],['Documentation','vector:documentation'],['Functional testing','vector:testing'],['API testing','devicon-postman-plain colored'],['Git','devicon-git-plain colored'],['GitHub','devicon-github-original']], evidence:['Feature planning and project coordination','Testing, debugging and issue resolution','Deployment, maintenance and ongoing support'], outcome:'Clear scope · Reliable execution · Verified releases · Sustainable support' },
-  { id:'ai-growth', label:'AI, Design & Growth', short:'Assistance, usability and visibility', accent:'cyan', icon:'M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z', heading:'Using modern tools to improve delivery, usability, and discoverability.', summary:'AI-assisted development alongside design implementation, search optimization, analytics, and content visibility.', skills:[['ChatGPT','vector:openai'],['OpenAI Codex','vector:codex'],['Google Gemini','vector:gemini'],['Figma','devicon-figma-plain colored'],['SEO','vector:seo'],['Analytics','vector:analytics'],['Search Console','vector:searchConsole'],['UI/UX','vector:ux']], evidence:['Coding, debugging, research and documentation assistance','Figma-to-interface implementation','SEO, Google Analytics and Search Console'], outcome:'Faster workflows · Clearer interfaces · Measurable visibility · Better product quality' }
-];
-const stackGroups = [
-  { label:'Backend & APIs', items:[['PHP','devicon-php-plain colored'],['Laravel','devicon-laravel-original colored'],['CodeIgniter','devicon-codeigniter-plain colored'],['C#','devicon-csharp-plain colored'],['.NET','devicon-dot-net-plain colored'],['ASP.NET MVC','devicon-dot-net-plain colored'],['ASP.NET Core MVC','devicon-dotnetcore-plain colored'],['Web API','vector:api'],['REST APIs','vector:api']] },
-  { label:'Frontend & Applications', items:[['HTML5','devicon-html5-plain colored'],['CSS3','devicon-css3-plain colored'],['SCSS','devicon-sass-original colored'],['JavaScript','devicon-javascript-plain colored'],['Bootstrap','devicon-bootstrap-plain colored'],['jQuery','devicon-jquery-plain colored'],['Vue.js','devicon-vuejs-plain colored'],['Next.js','devicon-nextjs-plain'],['Electron','devicon-electron-original colored'],['Node.js','devicon-nodejs-plain colored'],['Blade','devicon-laravel-original colored'],['AJAX','vector:sync'],['Axios','vector:axios']] },
-  { label:'Data, ORM & Auth', items:[['MySQL','devicon-mysql-original colored'],['SQL Server','devicon-microsoftsqlserver-plain colored'],['Eloquent ORM','devicon-laravel-original colored'],['Entity Framework Core','devicon-entityframeworkcore-plain colored'],['JWT','vector:jwt'],['Laravel Sanctum','devicon-laravel-original colored']] },
-  { label:'Cloud & Integrations', items:[['AWS S3','devicon-amazonwebservices-plain-wordmark colored'],['Paddle Billing','vector:paddle'],['SSLCommerz','vector:payment'],['Google Drive API','vector:googleDrive'],['Dropbox API','vector:dropbox']] },
-  { label:'Quality & Workflow', items:[['Functional Testing','vector:testing'],['API Testing','devicon-postman-plain colored'],['Git','devicon-git-plain colored'],['GitHub','devicon-github-original'],['Postman','devicon-postman-plain colored'],['Figma','devicon-figma-plain colored'],['PWA','vector:pwa'],['RSS','vector:rss']] },
-  { label:'AI & Digital', items:[['ChatGPT','vector:openai'],['OpenAI Codex','vector:codex'],['Google Gemini','vector:gemini'],['UI/UX Implementation','vector:ux'],['SEO','vector:seo'],['Google Analytics','vector:analytics'],['Search Console','vector:searchConsole']] }
+  { id:'backend', label:'Backend & APIs', short:'Application logic and services', accent:'blue', icon:'M4 6h16v12H4zM8 10h3m-3 4h6m3-4h.01', heading:'Backend systems and APIs for business applications.', summary:'PHP, Laravel and .NET experience across SaaS, CMS, e-commerce and service integrations.', skills:[['PHP','devicon-php-plain colored'],['Laravel','devicon-laravel-original colored'],['CodeIgniter','devicon-codeigniter-plain colored'],['C#','devicon-csharp-plain colored'],['.NET','devicon-dot-net-plain colored'],['ASP.NET MVC','devicon-dot-net-plain colored'],['ASP.NET Core MVC','devicon-dotnetcore-plain colored'],['Web API','vector:api'],['REST APIs','vector:api']], evidence:['ASP.NET MVC, ASP.NET Core MVC and Web API','Authentication with JWT and Laravel Sanctum','REST endpoints, business logic and third-party integrations'], outcome:'SaaS backends · CMS platforms · E-commerce services · Integrations' },
+  { id:'frontend', label:'Frontend & Apps', short:'Web and desktop interfaces', accent:'violet', icon:'M4 5h16v12H4zM8 21h8m-4-4v4', heading:'Responsive interfaces for web and desktop products.', summary:'Frontend implementation for websites, SaaS products, commerce platforms and desktop workflows.', skills:[['HTML5','devicon-html5-plain colored'],['CSS3','devicon-css3-plain colored'],['SCSS','devicon-sass-original colored'],['JavaScript','devicon-javascript-plain colored'],['Bootstrap','devicon-bootstrap-plain colored'],['jQuery','devicon-jquery-plain colored'],['Vue.js','devicon-vuejs-plain colored'],['Next.js','devicon-nextjs-plain'],['Electron','devicon-electron-original colored'],['Node.js','devicon-nodejs-plain colored'],['Blade','devicon-laravel-original colored'],['AJAX','vector:sync'],['Axios','vector:axios'],['PWA','vector:pwa']], evidence:['Responsive implementation across devices','Blade, jQuery, AJAX and Axios in production interfaces','Electron features, offline workflows and progressive web apps'], outcome:'Web applications · SaaS interfaces · E-commerce · Desktop applications' },
+  { id:'data', label:'Data, ORM & Auth', short:'Storage and application data', accent:'teal', icon:'M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3Zm0 0v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6m-16 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6', heading:'Relational data access, authentication and synchronization.', summary:'Database and ORM work supporting accounts, reporting, commerce and offline-capable applications.', skills:[['MySQL','devicon-mysql-original colored'],['SQL Server','devicon-microsoftsqlserver-plain colored'],['Eloquent ORM','devicon-laravel-original colored'],['Entity Framework Core','devicon-entityframeworkcore-plain colored'],['JWT','vector:jwt'],['Laravel Sanctum','devicon-laravel-original colored'],['Data sync','vector:sync'],['Reporting','vector:reporting']], evidence:['Relational application data and reporting','Eloquent ORM and Entity Framework Core','JWT, Laravel Sanctum and cross-device synchronization'], outcome:'Structured storage · Secure access · Reporting · Data synchronization' },
+  { id:'integrations', label:'Cloud & Integrations', short:'Billing, storage and services', accent:'amber', icon:'M7 18a4 4 0 0 1-.8-7.9A6 6 0 0 1 17.7 8 5 5 0 0 1 18 18H7Zm5-8v8m-3-3 3 3 3-3', heading:'Payments, subscriptions and cloud-file integrations.', summary:'Third-party services used for billing, payments, storage and connected product workflows.', skills:[['AWS S3','devicon-amazonwebservices-plain-wordmark colored'],['Paddle Billing','vector:paddle'],['SSLCommerz','vector:payment'],['Google Drive API','vector:googleDrive'],['Dropbox API','vector:dropbox']], evidence:['Paddle subscription and billing workflows','AWS S3, Google Drive and Dropbox storage','SSLCommerz payments and external API integration'], outcome:'Cloud storage · Subscription billing · Payments · Connected services' },
+  { id:'delivery', label:'Delivery & Quality', short:'Requirements through support', accent:'coral', icon:'M5 4h14v16H5zM8 9h8m-8 4h8m-8 4h5', heading:'Practical delivery from requirements to release.', summary:'Planning, communication, testing and version control used throughout implementation and ongoing support.', skills:[['Requirements','vector:requirements'],['Task planning','vector:planning'],['Client communication','vector:communication'],['Documentation','vector:documentation'],['Functional testing','vector:testing'],['Postman','devicon-postman-plain colored'],['Git','devicon-git-plain colored'],['GitHub','devicon-github-original']], evidence:['Feature planning and client coordination','Functional and API testing, debugging and issue resolution','Deployment, maintenance and production support'], outcome:'Clear requirements · Tested releases · Version control · Ongoing support' },
+  { id:'ai-growth', label:'AI, Design & Growth', short:'AI, design and visibility', accent:'cyan', icon:'M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z', heading:'Tools that support implementation, design and discoverability.', summary:'AI-assisted development, interface implementation, search optimization and performance measurement.', skills:[['ChatGPT','vector:openai'],['OpenAI Codex','vector:codex'],['Google Gemini','vector:gemini'],['Figma','devicon-figma-plain colored'],['UI/UX Implementation','vector:ux'],['SEO','vector:seo'],['Google Analytics','vector:analytics'],['Search Console','vector:searchConsole'],['RSS','vector:rss']], evidence:['Coding, debugging, research and documentation assistance','Figma-based interface implementation','SEO, Google Analytics and Search Console'], outcome:'Development support · Interface quality · Search visibility · Measurement' }
 ];
 ---
 <!doctype html>
@@ -223,9 +215,9 @@ const stackGroups = [
         <div class="shell">
           <header class="capabilities-heading section-reveal" data-section-reveal>
             <div><p class="section-kicker"><i></i> Skill ecosystem</p><h2 id="capabilities-title">More than a list of <span>technologies.</span></h2></div>
-            <p>Explore how my engineering skills connect across products, systems, delivery, and sustainable digital growth.</p>
+            <p>Browse the technologies, tools, and delivery practices I use across software products and client work.</p>
           </header>
-          <div class="capability-map section-reveal" data-section-reveal data-skill-system role="tablist" aria-label="Capability areas">
+          <div class="capability-map section-reveal" data-section-reveal data-skill-system data-capability-map role="tablist" aria-label="Capability areas">
               {skillAreas.map((area, index) => (
                 <div class="capability-unit">
                   <button
@@ -239,7 +231,6 @@ const stackGroups = [
                     tabindex={index === 0 ? '0' : '-1'}
                     data-skill-tab={area.id}
                   >
-                    <span class="capability-number">{String(index + 1).padStart(2, '0')}</span>
                     <i class={`capability-tab-icon accent-${area.accent}`} aria-hidden="true"><svg viewBox="0 0 24 24"><path d={area.icon}></path></svg></i>
                     <span class="capability-tab-copy"><b>{area.label}</b><small>{area.short}</small></span>
                     <svg class="capability-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
@@ -253,15 +244,14 @@ const stackGroups = [
                     data-skill-panel={area.id}
                     hidden={index !== 0}
                   >
-                    <p class="capability-eyebrow">{String(index + 1).padStart(2, '0')} / {area.label}</p>
                     <h3>{area.heading}</h3>
                     <p class="capability-summary">{area.summary}</p>
                     <div class="capability-content">
                       <div class="capability-core">
-                        <span class="capability-label">Core capabilities</span>
+                        <span class="capability-label">Technologies & tools</span>
                         <div class="capability-skills">
-                          {area.skills.map(([name, icon]) => (
-                            <span><SkillIcon icon={icon} /><b>{name}</b></span>
+                          {area.skills.map(([name, icon], skillIndex) => (
+                            <span class:list={{ 'is-wide': name.length > 13 }} style={`--skill-index:${skillIndex}`}><SkillIcon icon={icon} /><b>{name}</b></span>
                           ))}
                         </div>
                       </div>
@@ -270,22 +260,11 @@ const stackGroups = [
                         <ul>{area.evidence.map((item) => <li>{item}</li>)}</ul>
                       </div>
                     </div>
-                    <footer><span>What this supports</span><p>{area.outcome}</p></footer>
+                    <footer><span>Used for</span><p>{area.outcome}</p></footer>
                   </article>
                 </div>
               ))}
           </div>
-          <section class="stack-index section-reveal" data-section-reveal aria-labelledby="stack-index-title">
-            <header><div><p class="stack-index-kicker">Technology index</p><h3 id="stack-index-title">The complete working toolkit.</h3></div><p>Languages, frameworks, platforms, integrations, and delivery tools represented from my professional experience.</p></header>
-            <div class="stack-groups">
-              {stackGroups.map((group, groupIndex) => (
-                <article class="stack-row">
-                  <h4><span>{String(groupIndex + 1).padStart(2, '0')}</span>{group.label}</h4>
-                  <div>{group.items.map(([name, icon]) => <span><SkillIcon icon={icon} /><b>{name}</b></span>)}</div>
-                </article>
-              ))}
-            </div>
-          </section>
         </div>
       </section>
       <section class="contact-section" id="contact" aria-labelledby="contact-title">
@@ -339,6 +318,28 @@ const stackGroups = [
       const navLinks = [...document.querySelectorAll('[data-nav-link]')];
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const finePointer = matchMedia('(pointer: fine)').matches;
+      const capabilityMap = document.querySelector('[data-capability-map]');
+
+      if (capabilityMap && !reduced && finePointer) {
+        let capabilityPointerRaf = 0;
+        let capabilityPointerEvent = null;
+        capabilityMap.addEventListener('pointermove', (event) => {
+          capabilityPointerEvent = event;
+          if (capabilityPointerRaf) return;
+          capabilityPointerRaf = requestAnimationFrame(() => {
+            const rect = capabilityMap.getBoundingClientRect();
+            const x = ((capabilityPointerEvent.clientX - rect.left) / rect.width) * 100;
+            const y = ((capabilityPointerEvent.clientY - rect.top) / rect.height) * 100;
+            capabilityMap.style.setProperty('--cap-x', `${x.toFixed(1)}%`);
+            capabilityMap.style.setProperty('--cap-y', `${y.toFixed(1)}%`);
+            capabilityPointerRaf = 0;
+          });
+        }, { passive: true });
+        capabilityMap.addEventListener('pointerleave', () => {
+          capabilityMap.style.setProperty('--cap-x', '78%');
+          capabilityMap.style.setProperty('--cap-y', '18%');
+        });
+      }
 
       // Mobile navigation with focus management and Escape dismissal
       const toggleMenu = (open, restoreFocus = false) => {
